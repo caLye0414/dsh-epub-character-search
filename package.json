@@ -1,0 +1,42 @@
+{
+  "name": "@calye0414/dsh-epub-character-search",
+  "version": "0.1.0",
+  "description": "Search characters and passages in local EPUB books, read original context, and optionally generate evidence-backed character profiles with the default DSH model.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "caLye0414",
+  "homepage": "https://github.com/caLye0414/dsh-epub-character-search#readme",
+  "bugs": {
+    "url": "https://github.com/caLye0414/dsh-epub-character-search/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caLye0414/dsh-epub-character-search.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.5"
+  },
+  "scripts": {
+    "test": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs",
+    "build:release": "node scripts/build-release.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
