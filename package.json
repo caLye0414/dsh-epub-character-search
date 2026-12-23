@@ -2,7 +2,6 @@
   "name": "@calye0414/dsh-epub-character-search",
   "version": "1.4.1",
   "description": "Search characters and passages in local EPUB books, read context with spoiler-safe progress, and optionally generate evidence-backed AI character profiles in background jobs.",
-  "private": true,
   "type": "module",
   "license": "MIT",
   "author": "caLye0414",
@@ -13,6 +12,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/caLye0414/dsh-epub-character-search.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "exports": {
     ".": "./index.js",
@@ -27,7 +29,9 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=20",

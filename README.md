@@ -40,7 +40,17 @@
 
 ## 安装
 
-DSH 插件是一个 bundle 目录，不是 `.app` 或 `.dmg` 应用。发布归档解压后即可用 DSH 安装；它不会在系统里安装后台服务。
+DSH 插件是一个 bundle 目录，不是 `.app` 或 `.dmg` 应用；它不会在系统里安装后台服务。可以从 npm 直接安装，也可以从 GitHub Releases 下载后安装。
+
+### 从 npm 安装
+
+打开 DSH 的 **Plugins（插件）** 页面，点击 **Add plugin（添加插件）**，在包名输入框填写：
+
+```text
+@calye0414/dsh-epub-character-search@1.4.1
+```
+
+DSH 会从 npm 下载并安装这个 bundle。省略 `@1.4.1` 时安装 `latest` 标签指向的版本。npm 包只包含插件本身的文件，不包含 GitHub Release 的 zip、校验和与发布说明等附件。
 
 ### 从 GitHub Releases 下载
 
@@ -63,7 +73,7 @@ unzip dsh-epub-character-search-v1.4.1.zip
 
 每个 Release 还包含 `README.md`、`CHANGELOG.md`、`LICENSE`、`RELEASE_NOTES.md`、`release-manifest.json` 与 `SHA256SUMS.txt`。
 
-### 添加到 DSH
+### 从解压目录添加到 DSH
 
 1. 打开 DSH 的 **Plugins（插件）** 页面。
 2. 点击 **Add plugin（添加插件）**。
