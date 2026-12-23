@@ -1,7 +1,7 @@
 {
   "name": "@calye0414/dsh-epub-character-search",
-  "version": "0.1.0",
-  "description": "Search characters and passages in local EPUB books, read original context, and optionally generate evidence-backed character profiles with the default DSH model.",
+  "version": "1.4.1",
+  "description": "Search characters and passages in local EPUB books, read context with spoiler-safe progress, and optionally generate evidence-backed AI character profiles in background jobs.",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -16,14 +16,18 @@
   },
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "index.js",
+    "client.js",
+    "lib",
     "cordis.patch.yml",
     "locale/*.json",
-    "icon.svg"
+    "icon.svg",
+    "README.md"
   ],
   "engines": {
     "node": ">=20",
@@ -31,12 +35,24 @@
   },
   "scripts": {
     "test": "node scripts/validate.mjs",
+    "test:functional": "node scripts/test-functional.mjs",
     "validate": "node scripts/validate.mjs",
+    "build:client": "python3 scripts/build-client.py",
     "build:release": "node scripts/build-release.mjs"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
     }
   }
 }

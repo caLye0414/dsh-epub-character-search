@@ -20,6 +20,15 @@ jobs:
         with:
           node-version: 22
 
+      - name: Rebuild client entry and verify committed output
+        run: |
+          set -euo pipefail
+          python3 scripts/build-client.py
+          git diff --exit-code -- client.js
+
+      - name: Run functional tests
+        run: node scripts/test-functional.mjs
+
       - name: Validate manifest, docs and bundle files
         run: node scripts/validate.mjs
 

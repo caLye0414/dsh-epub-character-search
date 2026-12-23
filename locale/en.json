@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "EPUB character search and reading context",
-    "description": "Search characters and passages in local EPUB books, read original context, and optionally generate evidence-backed character profiles with the default DSH model."
+    "description": "Search characters, passages, and keyword candidates in local EPUB books. Read bounded original context with spoiler-safe reading progress, view matches in an in-page reader, and optionally generate evidence-backed AI character profiles in background jobs using the default DSH model. Your library, indexes, and profiles stay in local folders you choose."
   }
 }

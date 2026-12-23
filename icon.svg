@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
-  <path d="M18 4.3 29.1 10.7v12.6L18 29.63 6.9 23.3V10.7L18 4.3Z" fill="#247bbf"/>
-  <path d="M18 10.3 23.8 15.5h-3.45v6.15h-4.7V15.5H12.2L18 10.3Z" fill="#ffffff"/>
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="epubxBookCover" x1="4.5" y1="10" x2="31.5" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3EA7A0"/>
+      <stop offset="1" stop-color="#246588"/>
+    </linearGradient>
+  </defs>
+  <path d="M4.5 11.2C8.5 9.6 12.6 10.3 18 12.7C23.4 10.3 27.5 9.6 31.5 11.2V27.3C27.6 25.9 23.4 26.5 18 28.8C12.6 26.5 8.4 25.9 4.5 27.3V11.2Z" fill="url(#epubxBookCover)"/>
+  <path d="M8 14.2C10.1 13.9 12.1 14.3 14.5 15.2" stroke="#FFF1CE" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M8 18C9.7 17.8 11.3 18 13 18.6" stroke="#FFF1CE" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M21.5 15.2C23.9 14.3 25.9 13.9 28 14.2" stroke="#FFF1CE" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M18 13.1V28.1" stroke="#FFF1CE" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="24.4" cy="21.1" r="4.6" fill="#FFF9EC" fill-opacity="0.94" stroke="#F2B24C" stroke-width="2.2"/>
+  <path d="M27.8 24.6L31.4 28.3" stroke="#F2B24C" stroke-width="2.8" stroke-linecap="round"/>
 </svg>
