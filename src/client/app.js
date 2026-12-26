@@ -1053,17 +1053,23 @@ function EpubSearchPage({ t, pickDirectory }) {
     })
   }
 
-  function moveSelectedBook(event) {
+  function putSelectedBook(targetId) {
     const bookId = selectedBookId
-    const targetId = (event && event.target && event.target.value) ? event.target.value : null
+    const target = typeof targetId === 'string' && targetId ? targetId : null
     if (!state || !bookId || groupSaving) return
     const current = normalizeBookGroups(state.bookGroups)
-    if (bookGroupIdFor(current, bookId) === targetId) return
+    if (target !== null && !current.groups.some((group) => group.id === target)) return
+    if (bookGroupIdFor(current, bookId) === target) return
     const groups = current.groups.map((group) => {
       const withoutBook = group.bookIds.filter((id) => id !== bookId)
-      return { ...group, bookIds: group.id === targetId ? [...withoutBook, bookId] : withoutBook }
+      return { ...group, bookIds: group.id === target ? [...withoutBook, bookId] : withoutBook }
     })
-    persistBookGroups({ ...current, groups })
+    return persistBookGroups({ ...current, groups })
+  }
+
+  function moveSelectedBook(event) {
+    const target = event && event.target && typeof event.target.value === 'string' ? event.target.value : ''
+    return putSelectedBook(target || null)
   }
 
   function renderGroupNameForm() {
@@ -1111,6 +1117,21 @@ function EpubSearchPage({ t, pickDirectory }) {
     const containsSelected = Boolean(selectedBookId && shelf.books.some((book) => book.id === selectedBookId))
     const renaming = Boolean(groupForm && groupForm.mode === 'rename' && groupForm.groupId === shelf.id)
     const deleting = Boolean(groupForm && groupForm.mode === 'delete' && groupForm.groupId === shelf.id)
+    const putTitle = selectedBook
+      ? (ungrouped
+        ? t('groups.moveOutTitle', { title: selectedBook.title })
+        : t('groups.putHereTitle', { title: selectedBook.title, name }))
+      : ''
+    const putButton = selectedBook && !containsSelected && !deleting
+      ? h('button', {
+        type: 'button',
+        className: `epubx-btn epubx-btn-sm epubx-group-put${ungrouped ? '' : ' epubx-btn-primary'}`,
+        disabled: groupSaving,
+        title: putTitle,
+        'aria-label': putTitle,
+        onClick: () => { putSelectedBook(ungrouped ? null : shelf.id) },
+      }, ungrouped ? null : h(Icon, { name: 'plus', size: 12 }), t(ungrouped ? 'groups.moveOut' : 'groups.putHere'))
+      : null
     const parts = []
     if (renaming) {
       parts.push(renderGroupNameForm())
@@ -1126,6 +1147,7 @@ function EpubSearchPage({ t, pickDirectory }) {
         h(Icon, { name: 'folder', size: 15 }),
         h('span', { className: 'epubx-group-name', title: name }, name),
         h('span', { className: 'epubx-group-count' }, formatNumber(count))),
+        putButton,
         containsSelected ? h('span', { key: 'current', className: 'epubx-group-current', title: selectedBook ? selectedBook.title : '' }, t('groups.current')) : null,
         !ungrouped ? h('div', { key: 'actions', className: 'epubx-group-actions' },
           h('button', {
@@ -1221,9 +1243,9 @@ function EpubSearchPage({ t, pickDirectory }) {
       parts.push(h('p', { key: 'no-groups', className: 'epubx-group-intro' }, t('groups.empty')))
     }
     const shelfNodes = shelves.shelves.map((shelf) => renderGroupShelf(shelf, false))
-    if (shelves.ungrouped.books.length > 0 || shelves.shelves.length === 0) {
-      shelfNodes.push(renderGroupShelf(shelves.ungrouped, true))
-    }
+    // Keep the Ungrouped shelf visible even when empty: it is also the
+    // explicit “Move back to Ungrouped” destination for the selected book.
+    shelfNodes.push(renderGroupShelf(shelves.ungrouped, true))
     parts.push(h('div', { key: 'shelves', className: 'epubx-group-shelves' }, shelfNodes))
     parts.push(h('p', { key: 'display-note', className: 'epubx-note epubx-groups-note' }, t('groups.displayNote')))
     return h('div', { key: 'group-picker', className: 'epubx-group-picker' }, parts)

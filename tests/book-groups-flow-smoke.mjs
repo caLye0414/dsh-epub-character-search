@@ -236,6 +236,8 @@ const optionTexts = (select) => findAll(select, (node) => node.type === 'option'
 const shelfByName = (name) => byClass('epubx-group-shelf').find((shelf) => byClass('epubx-group-name', shelf).some((node) => collectText(node) === name))
 const shelfNames = () => byClass('epubx-group-shelf').map((shelf) => collectText(byClass('epubx-group-name', shelf)[0]))
 const ungroupedShelf = () => byClass('epubx-group-shelf-ungrouped')[0]
+const putButtonFor = (name) => buttonByText('放入此分类', shelfByName(name))
+const moveOutButton = () => buttonByText('移回未分组', ungroupedShelf())
 const groupBookButtons = (scope = activeRoot.tree) => byClass('epubx-group-book', scope)
 const groupBookButton = (scope, bookId) => groupBookButtons(scope).find((node) => node.props['data-book-id'] === bookId)
 const selectedBookTitle = () => collectText(byClass('epubx-book-title')[0])
@@ -353,9 +355,15 @@ assert.ok(collectText(mysteryShelf).includes('这个分类还没有书'))
 assert.deepEqual(shelfNames(), ['悬疑推理', '未分组'])
 assert.deepEqual(optionTexts(assignmentSelect()), ['未分组', '悬疑推理'])
 assert.equal(assignmentSelect().props.value, '', 'the selected ungrouped book starts unassigned')
+const firstPutButton = putButtonFor('悬疑推理')
+assert.ok(firstPutButton, 'a target category exposes an explicit Put here button for the selected book')
+assert.ok(firstPutButton.props.title.includes(BOOK_C.title) && firstPutButton.props.title.includes('悬疑推理'),
+  'the button tooltip names the selected book and target category')
+assert.equal(buttonByText('放入此分类', ungroupedShelf()), undefined,
+  'the shelf already containing the selected book has no Put here button')
 
 // ── 4. Put the selected book into a category and move it between categories ─
-await changeValue(assignmentSelect(), firstGroupId, 'category of selected book')
+await click(firstPutButton, 'Put selected C into Mystery')
 assert.deepEqual(savedGroups, [{ id: firstGroupId, name: '悬疑推理', bookIds: [BOOK_C.id] }])
 assert.equal(assignmentSelect().props.value, firstGroupId)
 mysteryShelf = shelfByName('悬疑推理')
@@ -365,13 +373,23 @@ assert.ok(!collectText(ungroupedShelf()).includes(BOOK_C.title), 'the book appea
 assert.equal(byClass('epubx-group-current', mysteryShelf).length, 1)
 assert.equal(byClass('epubx-group-current', ungroupedShelf()).length, 0)
 assert.equal(calls.filter((call) => call.action === 'book').at(-1).body.bookId, BOOK_C.id, 'filing does not change the selected book')
+assert.equal(putButtonFor('悬疑推理'), undefined, 'the placed book’s category shows Current instead of a Put here button')
+assert.ok(moveOutButton(), 'the Ungrouped shelf offers Move back for the selected filed book')
+await click(moveOutButton(), 'Move C back to Ungrouped with the shelf button')
+assert.deepEqual(savedGroups, [{ id: firstGroupId, name: '悬疑推理', bookIds: [] }])
+assert.equal(assignmentSelect().props.value, '')
+assert.equal(groupBookButton(ungroupedShelf(), BOOK_C.id).props['aria-current'], 'true')
+assert.ok(putButtonFor('悬疑推理'), 'the target category offers Put here again after the book returns to Ungrouped')
+await changeValue(assignmentSelect(), firstGroupId, 'put C back with the category select')
+assert.deepEqual(savedGroups, [{ id: firstGroupId, name: '悬疑推理', bookIds: [BOOK_C.id] }])
 
 await click(groupBookButton(ungroupedShelf(), BOOK_A.id), 'A in ungrouped folder')
 assert.equal(assignmentSelect().props.value, '')
-await changeValue(assignmentSelect(), firstGroupId, 'move A into Mystery')
+await click(putButtonFor('悬疑推理'), 'Put selected A into Mystery')
 assert.deepEqual(savedGroups[0].bookIds, [BOOK_C.id, BOOK_A.id], 'assigning appends without duplicating existing members')
+assert.equal(assignmentSelect().props.value, firstGroupId)
 assert.deepEqual(groupBookButtons(shelfByName('悬疑推理')).map((node) => node.props['data-book-id']), [BOOK_C.id, BOOK_A.id])
-await changeValue(assignmentSelect(), '', 'move A back to ungrouped')
+await click(moveOutButton(), 'move A back to Ungrouped with the shelf button')
 assert.deepEqual(savedGroups[0].bookIds, [BOOK_C.id])
 assert.ok(groupBookButton(ungroupedShelf(), BOOK_A.id), 'removing from a category never removes the book')
 assert.equal(assignmentSelect().props.value, '')
@@ -379,12 +397,28 @@ assert.equal(assignmentSelect().props.value, '')
 // Second category, plus a category list and folder order that follow saved order.
 const secondGroupId = await createGroup('文学')
 assert.deepEqual(savedGroups.map((group) => group.name), ['悬疑推理', '文学'])
-await changeValue(assignmentSelect(), secondGroupId, 'move A into Literature')
+const literaturePutButton = putButtonFor('文学')
+assert.ok(literaturePutButton, 'the new category offers Put here for the currently selected book')
+assert.ok(literaturePutButton.props['aria-label'].includes(BOOK_A.title) && literaturePutButton.props['aria-label'].includes('文学'),
+  'the Put here button has a contextual accessible name')
+await click(literaturePutButton, 'Put selected A into Literature')
 assert.deepEqual(savedGroups[1].bookIds, [BOOK_A.id])
 assert.deepEqual(shelfNames(), ['悬疑推理', '文学', '未分组'])
 assert.deepEqual(groupBookButtons(ungroupedShelf()).map((node) => node.props['data-book-id']), [BOOK_B.id, BOOK_D.id])
 assert.equal(byClass('epubx-group-current', shelfByName('文学')).length, 1)
 assert.deepEqual(optionTexts(assignmentSelect()), ['未分组', '悬疑推理', '文学'])
+assert.equal(assignmentSelect().props.value, secondGroupId)
+
+// A book can move directly between categories by clicking the target’s button.
+await click(putButtonFor('悬疑推理'), 'move selected A from Literature to Mystery')
+assert.deepEqual(savedGroups[0].bookIds, [BOOK_C.id, BOOK_A.id])
+assert.deepEqual(savedGroups[1].bookIds, [], 'moving to another category removes the book from its previous category')
+assert.equal(assignmentSelect().props.value, firstGroupId)
+assert.ok(putButtonFor('文学'), 'the previous category now offers Put here for the selected book')
+await click(putButtonFor('文学'), 'move selected A back into Literature')
+assert.deepEqual(savedGroups[0].bookIds, [BOOK_C.id])
+assert.deepEqual(savedGroups[1].bookIds, [BOOK_A.id])
+assert.equal(assignmentSelect().props.value, secondGroupId)
 
 // ── 5. Duplicate/invalid names stay in the form, make no request and can be cancelled
 const savesBeforeDuplicate = saveCalls().length
@@ -510,6 +544,25 @@ assert.equal(byClass('epubx-group-current', ungroupedShelf()).length, 1)
 assert.ok(groupBookButton(shelfByName('悬疑新名'), BOOK_C.id), 'the former collapsed state resets to visible on a fresh page')
 await click(groupBookButton(ungroupedShelf(), BOOK_D.id), 'D after reload')
 assert.equal(selectedBookTitle(), BOOK_D.title, 'selecting inside a folder still works after reload')
+
+// ── 11. Even when every book is filed, the empty Ungrouped shelf stays as a
+//       visible Move back destination with an explicit button ───────────────
+for (const bookId of [BOOK_B.id, BOOK_A.id, BOOK_D.id]) {
+  await click(groupBookButton(ungroupedShelf(), bookId), `select ${bookId} before filing it`)
+  await click(putButtonFor('悬疑新名'), `Put ${bookId} into the only category`)
+}
+assert.deepEqual(savedGroups[0].bookIds, [BOOK_C.id, BOOK_B.id, BOOK_A.id, BOOK_D.id])
+assert.equal(groupBookButtons(ungroupedShelf()).length, 0)
+assert.ok(ungroupedShelf(), 'the empty Ungrouped shelf stays visible as a destination')
+assert.equal(collectText(byClass('epubx-group-count', ungroupedShelf())[0]), '0')
+assert.ok(collectText(ungroupedShelf()).includes('所有书都已经放进分类了'))
+assert.equal(assignmentSelect().props.value, firstGroupId)
+assert.ok(moveOutButton(), 'the empty Ungrouped shelf still offers Move back for the selected filed book')
+await click(moveOutButton(), 'Move D back to Ungrouped from the empty shelf')
+assert.deepEqual(savedGroups[0].bookIds, [BOOK_C.id, BOOK_B.id, BOOK_A.id])
+assert.equal(assignmentSelect().props.value, '')
+assert.equal(groupBookButton(ungroupedShelf(), BOOK_D.id).props['aria-current'], 'true')
+assert.equal(byClass('epubx-group-current', shelfByName('悬疑新名')).length, 0)
 
 assert.ok(!calls.some((call) => ['settings', 'context-set-book', 'import', 'rebuild', 'analyze', 'context-set-progress'].includes(call.action)),
   'grouping never calls a data-changing book/reading settings endpoint')

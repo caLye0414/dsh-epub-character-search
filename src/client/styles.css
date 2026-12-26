@@ -894,6 +894,11 @@
   font-weight: 600;
 }
 
+.epubx-group-put {
+  flex: none;
+  white-space: nowrap;
+}
+
 .epubx-group-actions {
   display: flex;
   flex: none;

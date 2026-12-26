@@ -1,6 +1,6 @@
 {
   "name": "@calye0414/dsh-epub-character-search",
-  "version": "1.4.3",
+  "version": "1.4.3-1",
   "description": "Search characters and passages in local EPUB books, read context with spoiler-safe progress, and optionally generate evidence-backed AI character profiles in background jobs.",
   "type": "module",
   "license": "MIT",
