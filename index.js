@@ -208,6 +208,15 @@ export function createEpubSearchHandler({ library, getLlm, getDefaultModel, logg
           sendJson(res, 200, { ok: true, ...(await library.listProfiles(body.bookId)) })
           return
         }
+        case 'book-groups-save': {
+          // Display categories live in the plugin data directory, separate
+          // from the library root. No book folder is moved or rewritten.
+          sendJson(res, 200, {
+            ok: true,
+            bookGroups: await library.saveBookGroups({ groups: body.groups, viewMode: body.viewMode }),
+          })
+          return
+        }
         case 'analyze': {
           // The job is owned by the host, not by this response. Closing the
           // page or connection no longer aborts the model stream.

@@ -84,8 +84,8 @@ assert.ok(collectText(bootTree).includes('正在读取本地书库…'))
 assert.equal(findAll(bootTree, (n) => n.props.role === 'progressbar' || n.type?.name === 'ProgressBar').length, 1)
 assert.ok(!collectText(bootTree).includes('书库设置'))
 const initial = [...initialValues]
-assert.equal(initial.length, 40, 'state hook count')
-assert.equal(hookIndex, 58, '40 states + 10 refs + memo + 7 effects')
+assert.equal(initial.length, 44, 'state hook count')
+assert.equal(hookIndex, 62, '44 states + 10 refs + memo + 7 effects')
 assert.equal(initial[34], '', 'locate input starts empty')
 assert.equal(initial[38], 500, 'wider default side panel')
 

@@ -158,6 +158,15 @@ const ERROR_KEYS = {
   EPUB_NO_TEXT: 'error.epubNoText',
   EPUB_ENCRYPTED: 'error.epubEncrypted',
   BOOK_CORRUPT: 'error.bookCorrupt',
+  GROUP_NAME_REQUIRED: 'error.groupNameRequired',
+  GROUP_NAME_TOO_LONG: 'error.groupNameTooLong',
+  GROUP_NAME_DUPLICATE: 'error.groupNameDuplicate',
+  GROUP_NAME_INVALID: 'error.groupNameInvalid',
+  GROUP_BOOK_DUPLICATE: 'error.groupBookDuplicate',
+  GROUP_ID_INVALID: 'error.groupIdInvalid',
+  GROUP_VIEW_INVALID: 'error.groupViewInvalid',
+  BOOK_GROUPS_INVALID: 'error.bookGroupsInvalid',
+  BOOK_GROUPS_LIMIT: 'error.bookGroupsLimit',
 }
 
 function errorText(t, error) {
@@ -508,7 +517,76 @@ function normalizeState(payload) {
     books: Array.isArray(payload.books) ? payload.books : [],
     warnings: Array.isArray(payload.warnings) ? payload.warnings : [],
     readingContext: normalizeReadingContext(payload.readingContext),
+    bookGroups: normalizeBookGroups(payload.bookGroups),
   }
+}
+
+const BOOK_GROUPS_SCHEMA = 1
+const BOOK_GROUP_NAME_LIMIT = 40
+const BOOK_GROUPS_LIMIT = 100
+const BOOK_GROUP_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/
+
+/**
+ * Shape display-only categories for rendering/saving. A book can be in at
+ * most one category; the ungrouped shelf is derived from everything else.
+ */
+function normalizeBookGroups(raw) {
+  const source = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
+  const groups = []
+  const seenIds = new Set()
+  const assigned = new Set()
+  for (const item of Array.isArray(source.groups) ? source.groups : []) {
+    if (groups.length >= BOOK_GROUPS_LIMIT) break
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue
+    if (typeof item.id !== 'string' || !BOOK_GROUP_ID_PATTERN.test(item.id) || seenIds.has(item.id)) continue
+    if (typeof item.name !== 'string') continue
+    const name = Array.from(item.name.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim())
+      .slice(0, BOOK_GROUP_NAME_LIMIT).join('')
+    if (!name || groups.some((group) => group.name.toLocaleLowerCase() === name.toLocaleLowerCase())) continue
+    const bookIds = []
+    for (const bookId of Array.isArray(item.bookIds) ? item.bookIds : []) {
+      if (typeof bookId !== 'string' || !bookId || assigned.has(bookId)) continue
+      assigned.add(bookId)
+      bookIds.push(bookId)
+    }
+    seenIds.add(item.id)
+    groups.push({ id: item.id, name, bookIds })
+  }
+  return {
+    schema: BOOK_GROUPS_SCHEMA,
+    groups,
+    viewMode: source.viewMode === 'grouped' ? 'grouped' : 'flat',
+  }
+}
+
+/** Folders shown in the grouped book picker, in saved order. */
+function bookGroupShelves(books, rawBookGroups) {
+  const list = Array.isArray(books) ? books.filter((book) => book && typeof book.id === 'string') : []
+  const byId = new Map(list.map((book) => [book.id, book]))
+  const placed = new Set()
+  const shelves = normalizeBookGroups(rawBookGroups).groups.map((group) => {
+    const members = []
+    for (const bookId of group.bookIds) {
+      const book = byId.get(bookId)
+      if (!book || placed.has(bookId)) continue
+      placed.add(bookId)
+      members.push(book)
+    }
+    return { id: group.id, name: group.name, kind: 'group', books: members }
+  })
+  return {
+    shelves,
+    ungrouped: { id: '__ungrouped__', name: null, kind: 'ungrouped', books: list.filter((book) => !placed.has(book.id)) },
+  }
+}
+
+function bookGroupIdFor(rawBookGroups, bookId) {
+  const group = normalizeBookGroups(rawBookGroups).groups.find((item) => item.bookIds.includes(bookId))
+  return group ? group.id : null
+}
+
+function createBookGroupId() {
+  return `group-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 }
 
 /**
@@ -563,6 +641,18 @@ function Icon({ name, size = 16 }) {
     case 'folder':
       return h('svg', common,
         h('path', { d: 'M3.5 7.5C3.5 6.4 4.4 5.5 5.5 5.5H9.2L11.2 8H18.5C19.6 8 20.5 8.9 20.5 10V17.3C20.5 18.4 19.6 19.3 18.5 19.3H5.5C4.4 19.3 3.5 18.4 3.5 17.3V7.5Z' }))
+    case 'plus':
+      return h('svg', common, h('path', { d: 'M12 5V19' }), h('path', { d: 'M5 12H19' }))
+    case 'pencil':
+      return h('svg', common,
+        h('path', { d: 'M4.5 19.5L5.3 15.6L16.1 4.8L19.2 7.9L8.4 18.7L4.5 19.5Z' }),
+        h('path', { d: 'M13.7 7.2L16.8 10.3' }))
+    case 'trash':
+      return h('svg', common,
+        h('path', { d: 'M4.8 6.8H19.2' }),
+        h('path', { d: 'M9.2 6.8V4.5H14.8V6.8' }),
+        h('path', { d: 'M6.8 6.8L7.8 19.5H16.2L17.2 6.8' }),
+        h('path', { d: 'M10.2 10.2V16' }), h('path', { d: 'M13.8 10.2V16' }))
     case 'upload':
       return h('svg', common,
         h('path', { d: 'M12 15.5V4.8' }),

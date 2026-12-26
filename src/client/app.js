@@ -50,6 +50,12 @@ function EpubSearchPage({ t, pickDirectory }) {
   const [locateError, setLocateError] = useState(null)
   const [sideWidth, setSideWidth] = useState(readStoredSideWidth)
   const [pageIntent, setPageIntent] = useState(null)
+  // Display-only book categories. See book-groups.json in the plugin data
+  // directory; these never change the library folders on disk.
+  const [collapsedGroups, setCollapsedGroups] = useState({})
+  const [groupForm, setGroupForm] = useState(null)
+  const [groupSaving, setGroupSaving] = useState(false)
+  const [groupError, setGroupError] = useState(null)
 
   const fileInputRef = useRef(null)
   const markRef = useRef(null)
@@ -150,6 +156,9 @@ function EpubSearchPage({ t, pickDirectory }) {
     setLocateResults(null)
     setLocateSearching(false)
     setLocateError(null)
+    setGroupForm(null)
+    setGroupError(null)
+    setCollapsedGroups({})
   }
 
   function selectBook(bookId) {
@@ -910,19 +919,350 @@ function EpubSearchPage({ t, pickDirectory }) {
       h('p', { className: 'epubx-placeholder-desc' }, description))
   }
 
+  function adoptBookGroups(raw) {
+    const bookGroups = normalizeBookGroups(raw)
+    setState((previous) => previous ? { ...previous, bookGroups } : previous)
+    return bookGroups
+  }
+
+  /**
+   * Save the whole display-only grouping state. Controls are disabled while
+   * this is in flight, and a failure keeps the previous visible grouping so
+   * the page never shows categories that were not persisted.
+   */
+  async function persistBookGroups(next) {
+    if (groupSaving) return false
+    setGroupSaving(true)
+    setGroupError(null)
+    try {
+      const payload = await apiPost('book-groups-save', { groups: next.groups, viewMode: next.viewMode })
+      adoptBookGroups(payload.bookGroups)
+      return true
+    } catch (error) {
+      if (error && error.name === 'AbortError') return false
+      setGroupError(error)
+      return false
+    } finally {
+      setGroupSaving(false)
+    }
+  }
+
+  function cancelGroupForm() {
+    if (groupSaving) return
+    setGroupForm(null)
+    setGroupError(null)
+  }
+
+  function changeBookView(viewMode) {
+    if (!state || groupSaving) return
+    const current = normalizeBookGroups(state.bookGroups)
+    if (current.viewMode === viewMode) return
+    setGroupForm(null)
+    setGroupError(null)
+    persistBookGroups({ ...current, viewMode })
+  }
+
+  function startCreateGroup() {
+    setGroupError(null)
+    setGroupForm({ mode: 'create', name: '' })
+  }
+
+  function startRenameGroup(group) {
+    setGroupError(null)
+    setGroupForm({ mode: 'rename', groupId: group.id, name: group.name })
+  }
+
+  function requestDeleteGroup(group) {
+    setGroupError(null)
+    setCollapsedGroups((previous) => previous[group.id] ? { ...previous, [group.id]: false } : previous)
+    setGroupForm({ mode: 'delete', groupId: group.id })
+  }
+
+  function changeGroupName(value) {
+    setGroupError(null)
+    setGroupForm((previous) => previous && previous.mode !== 'delete' ? { ...previous, name: value } : previous)
+  }
+
+  function toggleGroupShelf(shelfId) {
+    setCollapsedGroups((previous) => ({ ...previous, [shelfId]: !previous[shelfId] }))
+  }
+
+  function validateGroupDraft(rawName, groups, exceptId = null) {
+    const name = String(rawName || '').replace(/\s+/g, ' ').trim()
+    if (!name) return { name, error: { code: 'GROUP_NAME_REQUIRED', message: '' } }
+    if (Array.from(name).length > BOOK_GROUP_NAME_LIMIT) {
+      return { name, error: { code: 'GROUP_NAME_TOO_LONG', message: '' } }
+    }
+    const key = name.toLocaleLowerCase()
+    if (groups.some((group) => group.id !== exceptId && group.name.toLocaleLowerCase() === key)) {
+      return { name, error: { code: 'GROUP_NAME_DUPLICATE', message: '' } }
+    }
+    return { name, error: null }
+  }
+
+  async function submitGroupForm(event) {
+    if (event && typeof event.preventDefault === 'function') event.preventDefault()
+    if (!state || !groupForm || groupForm.mode === 'delete' || groupSaving) return
+    const current = normalizeBookGroups(state.bookGroups)
+    const form = groupForm
+    const draft = validateGroupDraft(form.name, current.groups, form.mode === 'rename' ? form.groupId : null)
+    if (draft.error) {
+      setGroupError(draft.error)
+      return
+    }
+    let groups
+    if (form.mode === 'create') {
+      if (current.groups.length >= BOOK_GROUPS_LIMIT) {
+        setGroupError({ code: 'BOOK_GROUPS_LIMIT', message: '' })
+        return
+      }
+      groups = [...current.groups, { id: createBookGroupId(), name: draft.name, bookIds: [] }]
+    } else if (form.mode === 'rename') {
+      const target = current.groups.find((group) => group.id === form.groupId)
+      if (!target) {
+        setGroupForm(null)
+        return
+      }
+      if (target.name === draft.name) {
+        setGroupForm(null)
+        return
+      }
+      groups = current.groups.map((group) => group.id === target.id ? { ...group, name: draft.name } : group)
+    } else {
+      return
+    }
+    if (await persistBookGroups({ ...current, groups })) setGroupForm(null)
+  }
+
+  async function confirmDeleteGroup() {
+    if (!state || groupSaving || !groupForm || groupForm.mode !== 'delete') return
+    const current = normalizeBookGroups(state.bookGroups)
+    const removedId = groupForm.groupId
+    const groups = current.groups.filter((group) => group.id !== removedId)
+    if (groups.length === current.groups.length) {
+      setGroupForm(null)
+      return
+    }
+    if (!(await persistBookGroups({ ...current, groups }))) return
+    setGroupForm(null)
+    setCollapsedGroups((previous) => {
+      if (!(removedId in previous)) return previous
+      const next = { ...previous }
+      delete next[removedId]
+      return next
+    })
+  }
+
+  function moveSelectedBook(event) {
+    const bookId = selectedBookId
+    const targetId = (event && event.target && event.target.value) ? event.target.value : null
+    if (!state || !bookId || groupSaving) return
+    const current = normalizeBookGroups(state.bookGroups)
+    if (bookGroupIdFor(current, bookId) === targetId) return
+    const groups = current.groups.map((group) => {
+      const withoutBook = group.bookIds.filter((id) => id !== bookId)
+      return { ...group, bookIds: group.id === targetId ? [...withoutBook, bookId] : withoutBook }
+    })
+    persistBookGroups({ ...current, groups })
+  }
+
+  function renderGroupNameForm() {
+    if (!groupForm || groupForm.mode === 'delete') return null
+    const creating = groupForm.mode === 'create'
+    return h('form', {
+      key: creating ? 'create-group-form' : `rename-group-form-${groupForm.groupId}`,
+      className: `epubx-group-form ${creating ? 'epubx-group-create' : 'epubx-group-rename'}`,
+      onSubmit: submitGroupForm,
+      noValidate: true,
+    },
+    h('input', {
+      className: 'epubx-input epubx-group-name-input',
+      type: 'text',
+      value: groupForm.name || '',
+      maxLength: BOOK_GROUP_NAME_LIMIT,
+      placeholder: t('groups.namePlaceholder'),
+      'aria-label': creating ? t('groups.createAria') : t('groups.renameAria'),
+      disabled: groupSaving,
+      autoFocus: true,
+      autoComplete: 'off',
+      onChange: (event) => changeGroupName(event.target.value),
+      onKeyDown: (event) => {
+        if (event.key === 'Escape' && !groupSaving) {
+          event.preventDefault()
+          cancelGroupForm()
+        }
+      },
+    }),
+    h('button', {
+      type: 'submit', className: 'epubx-btn epubx-btn-primary epubx-btn-sm',
+      disabled: groupSaving || !String(groupForm.name || '').trim(),
+    }, groupSaving ? t('groups.saving') : creating ? t('groups.create') : t('groups.save')),
+    h('button', {
+      type: 'button', className: 'epubx-btn epubx-btn-sm epubx-btn-ghost',
+      disabled: groupSaving, onClick: cancelGroupForm,
+    }, t('common.cancel')),
+    groupError ? h('p', { key: 'form-error', className: 'epubx-group-form-error', role: 'alert' }, textError(groupError)) : null)
+  }
+
+  function renderGroupShelf(shelf, ungrouped) {
+    const collapsed = Boolean(collapsedGroups[shelf.id])
+    const name = ungrouped ? t('groups.ungrouped') : shelf.name
+    const count = shelf.books.length
+    const containsSelected = Boolean(selectedBookId && shelf.books.some((book) => book.id === selectedBookId))
+    const renaming = Boolean(groupForm && groupForm.mode === 'rename' && groupForm.groupId === shelf.id)
+    const deleting = Boolean(groupForm && groupForm.mode === 'delete' && groupForm.groupId === shelf.id)
+    const parts = []
+    if (renaming) {
+      parts.push(renderGroupNameForm())
+    } else {
+      parts.push(h('div', { key: 'head', className: 'epubx-group-head' },
+        h('button', {
+          type: 'button', className: 'epubx-group-toggle',
+          'aria-expanded': collapsed ? 'false' : 'true',
+          title: collapsed ? t('groups.expand') : t('groups.collapse'),
+          onClick: () => toggleGroupShelf(shelf.id),
+        },
+        h(Icon, { name: collapsed ? 'chevronRight' : 'chevronDown', size: 13 }),
+        h(Icon, { name: 'folder', size: 15 }),
+        h('span', { className: 'epubx-group-name', title: name }, name),
+        h('span', { className: 'epubx-group-count' }, formatNumber(count))),
+        containsSelected ? h('span', { key: 'current', className: 'epubx-group-current', title: selectedBook ? selectedBook.title : '' }, t('groups.current')) : null,
+        !ungrouped ? h('div', { key: 'actions', className: 'epubx-group-actions' },
+          h('button', {
+            type: 'button', className: 'epubx-icon-btn', disabled: groupSaving,
+            title: t('groups.rename'), 'aria-label': t('groups.renameNamed', { name }),
+            onClick: () => startRenameGroup(shelf),
+          }, h(Icon, { name: 'pencil', size: 13 })),
+          h('button', {
+            type: 'button', className: 'epubx-icon-btn epubx-icon-btn-danger', disabled: groupSaving,
+            title: t('groups.delete'), 'aria-label': t('groups.deleteNamed', { name }),
+            onClick: () => requestDeleteGroup(shelf),
+          }, h(Icon, { name: 'trash', size: 13 }))) : null))
+    }
+    if (deleting) {
+      parts.push(h('div', {
+        key: 'delete-confirm', className: 'epubx-group-confirm', role: 'alertdialog', 'aria-label': t('groups.deleteTitle'),
+        onKeyDown: (event) => {
+          if (event.key === 'Escape' && !groupSaving) {
+            event.preventDefault()
+            cancelGroupForm()
+          }
+        },
+      },
+        h('p', null, t('groups.deleteConfirm', { name })),
+        groupError ? h('p', { key: 'confirm-error', className: 'epubx-group-confirm-error', role: 'alert' }, textError(groupError)) : null,
+        h('div', { className: 'epubx-group-confirm-actions' },
+          h('button', {
+            type: 'button', className: 'epubx-btn epubx-btn-sm epubx-btn-danger',
+            disabled: groupSaving, onClick: confirmDeleteGroup,
+          }, t('groups.delete')),
+          h('button', {
+            type: 'button', className: 'epubx-btn epubx-btn-sm epubx-btn-ghost',
+            disabled: groupSaving, autoFocus: true, onClick: cancelGroupForm,
+          }, t('common.cancel')))))
+    }
+    if (!collapsed) {
+      if (shelf.books.length === 0) {
+        parts.push(h('p', { key: 'empty', className: 'epubx-group-empty' },
+          ungrouped ? t('groups.emptyUngrouped') : t('groups.emptyGroup')))
+      } else {
+        parts.push(h('ul', { key: 'books', className: 'epubx-group-books' }, shelf.books.map((book) => {
+          const active = book.id === selectedBookId
+          const authors = Array.isArray(book.authors) ? book.authors.filter(Boolean).join(' / ') : ''
+          return h('li', { key: book.id },
+            h('button', {
+              type: 'button',
+              'data-book-id': book.id,
+              className: `epubx-group-book${active ? ' is-selected' : ''}`,
+              'aria-current': active ? 'true' : undefined,
+              title: authors ? `${book.title} — ${authors}` : book.title,
+              onClick: () => { if (!groupSaving) selectBook(book.id) },
+            },
+            h('span', { className: 'epubx-group-book-mark', 'aria-hidden': true },
+              active ? h(Icon, { name: 'check', size: 13 }) : null),
+            h('span', { className: 'epubx-group-book-text' },
+              h('span', { className: 'epubx-group-book-title' }, book.title),
+              authors ? h('span', { className: 'epubx-group-book-authors' }, authors) : null)))
+        })))
+      }
+    }
+    return h('section', {
+      key: `shelf-${shelf.id}`,
+      'data-group-id': shelf.id,
+      className: `epubx-group-shelf${ungrouped ? ' epubx-group-shelf-ungrouped' : ''}`,
+      'aria-label': t('groups.shelfAria', { name, count: formatNumber(count) }),
+    }, parts)
+  }
+
+  function renderBookGroupPicker(bookGroups, shelves) {
+    const parts = []
+    if (groupForm && groupForm.mode === 'create') {
+      parts.push(h('div', { key: 'create', className: 'epubx-group-toolbar' }, renderGroupNameForm()))
+    } else {
+      parts.push(h('div', { key: 'toolbar', className: 'epubx-group-toolbar' },
+        h('button', {
+          type: 'button', className: 'epubx-btn epubx-btn-sm', disabled: groupSaving || bookGroups.groups.length >= BOOK_GROUPS_LIMIT,
+          onClick: startCreateGroup,
+        }, h(Icon, { name: 'plus', size: 13 }), t('groups.new'))))
+    }
+    if (selectedBook && bookGroups.groups.length > 0) {
+      parts.push(h('div', { key: 'assign', className: 'epubx-book-assign' },
+        h('label', { className: 'epubx-assign-label', htmlFor: 'epubx-book-group-select' }, t('groups.assignLabel')),
+        h('select', {
+          id: 'epubx-book-group-select', className: 'epubx-select epubx-group-assign-select',
+          value: bookGroupIdFor(bookGroups, selectedBook.id) || '',
+          disabled: groupSaving,
+          onChange: moveSelectedBook,
+        },
+        h('option', { value: '' }, t('groups.ungrouped')),
+        bookGroups.groups.map((group) => h('option', { key: group.id, value: group.id }, group.name)))))
+    }
+    if (bookGroups.groups.length === 0) {
+      parts.push(h('p', { key: 'no-groups', className: 'epubx-group-intro' }, t('groups.empty')))
+    }
+    const shelfNodes = shelves.shelves.map((shelf) => renderGroupShelf(shelf, false))
+    if (shelves.ungrouped.books.length > 0 || shelves.shelves.length === 0) {
+      shelfNodes.push(renderGroupShelf(shelves.ungrouped, true))
+    }
+    parts.push(h('div', { key: 'shelves', className: 'epubx-group-shelves' }, shelfNodes))
+    parts.push(h('p', { key: 'display-note', className: 'epubx-note epubx-groups-note' }, t('groups.displayNote')))
+    return h('div', { key: 'group-picker', className: 'epubx-group-picker' }, parts)
+  }
+
   function renderBooksSection() {
     const children = []
-    children.push(h('label', { key: 'label', className: 'epubx-label', htmlFor: 'epubx-book-select' }, t('books.selectLabel')))
+    const bookGroups = normalizeBookGroups(state ? state.bookGroups : null)
+    const groupedView = bookGroups.viewMode === 'grouped'
+    children.push(h('div', { key: 'heading', className: 'epubx-book-picker-head' },
+      h('label', { className: 'epubx-label', htmlFor: groupedView ? undefined : 'epubx-book-select' }, t('books.selectLabel')),
+      books.length > 0 ? h('div', { className: 'epubx-view-switch', role: 'group', 'aria-label': t('groups.viewAria') },
+        h('button', {
+          type: 'button', className: `epubx-view-btn${!groupedView ? ' is-active' : ''}`,
+          'aria-pressed': !groupedView ? 'true' : 'false', disabled: groupSaving,
+          onClick: () => changeBookView('flat'),
+        }, t('groups.viewFlat')),
+        h('button', {
+          type: 'button', className: `epubx-view-btn${groupedView ? ' is-active' : ''}`,
+          'aria-pressed': groupedView ? 'true' : 'false', disabled: groupSaving,
+          onClick: () => changeBookView('grouped'),
+        }, t('groups.viewGrouped'))) : null))
+    if (groupError && !groupForm) {
+      children.push(h('p', { key: 'group-error', className: 'epubx-inline-error', role: 'alert' }, textError(groupError)))
+    }
     if (books.length > 0) {
-      children.push(h('select', {
-        key: 'select',
-        id: 'epubx-book-select',
-        className: 'epubx-select',
-        value: selectedBookId || '',
-        disabled: importing,
-        onChange: (event) => { if (event.target.value) selectBook(event.target.value) },
-      }, books.map((book) => h('option', { key: book.id, value: book.id },
-        book.authors && book.authors.length > 0 ? `${book.title} — ${book.authors.join('、')}` : book.title))))
+      if (groupedView) {
+        children.push(renderBookGroupPicker(bookGroups, bookGroupShelves(books, bookGroups)))
+      } else {
+        children.push(h('select', {
+          key: 'select',
+          id: 'epubx-book-select',
+          className: 'epubx-select',
+          value: selectedBookId || '',
+          disabled: importing,
+          onChange: (event) => { if (event.target.value) selectBook(event.target.value) },
+        }, books.map((book) => h('option', { key: book.id, value: book.id },
+          book.authors && book.authors.length > 0 ? `${book.title} — ${book.authors.join('、')}` : book.title))))
+      }
     }
     if (books.length === 0) {
       children.push(renderPlaceholder('book', t('books.emptyTitle'), t('books.emptyDesc'), 'empty'))
@@ -970,7 +1310,10 @@ function EpubSearchPage({ t, pickDirectory }) {
       children.push(h('div', { key: 'loading', className: 'epubx-inline-loading', role: 'status' },
         h(ProgressBar, { label: t('progress.book') }), h('span', null, t('reader.loadingBook'))))
     }
-    return h('section', { className: 'epubx-book-section', 'aria-label': t('books.label') }, children)
+    return h('section', {
+      className: 'epubx-book-section', 'aria-label': t('books.label'),
+      'aria-busy': groupSaving ? 'true' : undefined,
+    }, children)
   }
 
   function renderTabs() {

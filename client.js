@@ -5,13 +5,13 @@ window.__ModuleLoader__.load({
     'use strict'
     const React = require('react')
     const h = React.createElement
-    const CLIENT_STYLES = ".epubx-page,\n.epubx-page * {\n  box-sizing: border-box;\n}\n\n.epubx-page {\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n  color: var(--dsw-alias-label-primary);\n  background: var(--dsw-alias-bg-base);\n  font-size: 14px;\n  line-height: 1.6;\n  text-align: left;\n}\n\n/* Zero-specificity reset: component classes below must be able to set color\n   (a page-scoped type selector used to override .epubx-btn-primary, leaving\n   dark text on the dark primary background). */\n:where(.epubx-page) :where(button, input, select, textarea) {\n  font: inherit;\n  color: inherit;\n}\n\n.epubx-page button {\n  cursor: pointer;\n}\n\n.epubx-page button:disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n\n.epubx-page :focus-visible {\n  outline: 2px solid var(--dsw-alias-brand-primary);\n  outline-offset: 2px;\n}\n\n.epubx-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n/* ── Page header ─────────────────────────────────────────────────────────── */\n.epubx-header {\n  flex: none;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px 24px;\n  padding: 24px clamp(20px, 4vw, 40px) 16px;\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n  background: var(--dsw-alias-bg-base);\n}\n\n[data-platform='darwin'] .epubx-header {\n  padding-top: calc(24px + var(--dsh-frame-top-clearance, 0px));\n}\n\n.epubx-titleblock {\n  flex: 1 1 320px;\n  min-width: 0;\n}\n\n.epubx-title-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px 10px;\n}\n\n.epubx-title {\n  margin: 0;\n  min-width: 0;\n  max-width: 100%;\n  font-size: 20px;\n  line-height: 28px;\n  font-weight: 500;\n  overflow-wrap: anywhere;\n}\n\n.epubx-badge {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  height: 22px;\n  padding: 0 8px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 20px;\n  font-weight: 500;\n  white-space: nowrap;\n}\n\n.epubx-subtitle {\n  margin: 3px 0 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-header-actions {\n  display: flex;\n  flex: 0 1 auto;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  min-width: 0;\n}\n\n.epubx-rootpill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  max-width: min(360px, 38vw);\n  height: 32px;\n  padding: 0 10px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 20px;\n}\n\n.epubx-rootpill-text {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.epubx-top-progress {\n  flex: none;\n  padding: 0 clamp(20px, 4vw, 40px);\n  margin-top: 8px;\n}\n\n/* ── Buttons, inputs and progress ───────────────────────────────────────── */\n.epubx-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 32px;\n  padding: 0 12px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 500;\n  white-space: nowrap;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;\n}\n\n.epubx-btn:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-btn-primary,\n.epubx-btn-ai {\n  border-color: var(--dsw-alias-brand-primary);\n  background: var(--dsw-alias-brand-primary);\n  color: var(--dsw-alias-bg-base);\n}\n\n.epubx-btn-primary:hover:not(:disabled),\n.epubx-btn-ai:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 86%, var(--dsw-alias-bg-base));\n  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 86%, var(--dsw-alias-bg-base));\n}\n\n.epubx-btn-ghost {\n  border-color: transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.epubx-btn-ghost:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-btn-sm {\n  min-height: 28px;\n  padding: 0 9px;\n  border-radius: 7px;\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-input {\n  height: 34px;\n  min-width: 0;\n  padding: 0 10px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-base);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n}\n\n.epubx-input::placeholder {\n  color: var(--dsw-alias-label-caption);\n}\n\n.epubx-input:focus {\n  outline: none;\n  border-color: var(--dsw-alias-brand-primary);\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, transparent);\n}\n\n.epubx-input:disabled {\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n\n.epubx-input-grow {\n  flex: 1 1 280px;\n}\n\n.epubx-field-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n\n.epubx-label {\n  display: block;\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n}\n\n.epubx-progress {\n  position: relative;\n  flex: none;\n  width: 100%;\n  height: 3px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent);\n}\n\n.epubx-progress-bar {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 0;\n  width: 36%;\n  border-radius: inherit;\n  background: var(--dsw-alias-brand-primary);\n  animation: epubx-indeterminate 1.35s ease-in-out infinite;\n}\n\n@keyframes epubx-indeterminate {\n  0% { transform: translateX(-110%); }\n  55% { transform: translateX(150%); }\n  100% { transform: translateX(300%); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .epubx-progress-bar {\n    width: 100%;\n    opacity: 0.5;\n    animation: none;\n  }\n}\n\n/* ── Notices and inline feedback ─────────────────────────────────────────── */\n.epubx-notices {\n  flex: none;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px clamp(20px, 4vw, 40px) 0;\n}\n\n.epubx-banner {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 9px 10px 9px 12px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n}\n\n.epubx-banner-icon {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  margin-top: 2px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-banner-text {\n  flex: 1 1 auto;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n\n.epubx-banner-close {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 24px;\n  height: 24px;\n  margin-top: -2px;\n  padding: 0;\n  border: 0;\n  border-radius: 6px;\n  background: transparent;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-banner-close:hover {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-banner-success {\n  border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 32%, var(--dsw-alias-border-l1));\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 7%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-banner-success .epubx-banner-icon {\n  color: var(--dsw-alias-state-success-primary);\n}\n\n.epubx-banner-error {\n  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 36%, var(--dsw-alias-border-l1));\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-banner-error .epubx-banner-icon {\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.epubx-banner-warn {\n  border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 38%, var(--dsw-alias-border-l1));\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 7%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-banner-warn .epubx-banner-icon {\n  color: var(--dsw-alias-state-warn-primary);\n}\n\n.epubx-inline-error {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  margin: 0;\n  padding: 8px 10px;\n  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 34%, var(--dsw-alias-border-l1));\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, var(--dsw-alias-bg-layer-1));\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-inline-loading {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 10px 12px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n/* ── First-run setup and centered states ─────────────────────────────────── */\n.epubx-setup-wrap {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 32px 20px 52px;\n}\n\n.epubx-setup-card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  width: min(660px, 100%);\n  padding: 28px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 16px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-setup-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 44px;\n  height: 44px;\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-setup-title {\n  margin: 0;\n  font-size: 18px;\n  line-height: 26px;\n  font-weight: 600;\n}\n\n.epubx-setup-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 21px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-setup-field {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  margin-top: 4px;\n}\n\n.epubx-setup-hint {\n  margin: 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-center-state {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 32px 20px 52px;\n}\n\n.epubx-center-card {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n  width: min(460px, 100%);\n  padding: 24px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-center-title {\n  margin: 0;\n  font-size: 16px;\n  line-height: 24px;\n  font-weight: 600;\n}\n\n.epubx-center-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n}\n\n/* ── Settings panel ──────────────────────────────────────────────────────── */\n.epubx-settings {\n  flex: none;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin: 12px clamp(16px, 3vw, 32px) 0;\n  padding: 14px 16px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-settings-title {\n  margin: 0;\n  font-size: 14px;\n  line-height: 20px;\n  font-weight: 600;\n}\n\n.epubx-settings-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n/* ── Main two-pane workspace ─────────────────────────────────────────────── */\n.epubx-workspace {\n  flex: 1 1 auto;\n  min-width: 0;\n  min-height: 0;\n  display: grid;\n  grid-template-columns: minmax(0, min(var(--epubx-side-width, 500px), calc(100% - 470px))) 10px minmax(0, 1fr);\n  overflow: hidden;\n}\n\n.epubx-side {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  min-width: 0;\n  min-height: 0;\n  overflow-y: auto;\n  padding: 16px clamp(14px, 2vw, 20px) 28px;\n  background: var(--dsw-alias-bg-base);\n  scrollbar-gutter: stable;\n}\n\n.epubx-splitter {\n  position: relative;\n  z-index: 2;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 10px;\n  border-right: 1px solid var(--dsw-alias-border-l1);\n  border-left: 1px solid var(--dsw-alias-border-l1);\n  background: var(--dsw-alias-bg-base);\n  color: var(--dsw-alias-label-caption);\n  cursor: col-resize;\n  touch-action: none;\n  user-select: none;\n}\n\n.epubx-splitter-grip {\n  width: 3px;\n  height: 38px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent);\n  transition: background-color 0.15s ease, height 0.15s ease;\n}\n\n.epubx-splitter:hover .epubx-splitter-grip,\n.epubx-splitter:focus-visible .epubx-splitter-grip {\n  height: 54px;\n  background: var(--dsw-alias-brand-primary);\n}\n\n.epubx-splitter:focus-visible {\n  outline: 2px solid var(--dsw-alias-brand-primary);\n  outline-offset: -2px;\n}\n\n/* ── Persistent chat reading context ─────────────────────────────────────── */\n.epubx-context-card {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  padding: 11px 12px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 3%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-context-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.epubx-context-title {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 17px;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n\n.epubx-context-badge {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  min-height: 20px;\n  padding: 0 7px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.epubx-context-badge-limited,\n.epubx-context-badge-warn {\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 22%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-context-book {\n  display: -webkit-box;\n  margin: 0;\n  overflow: hidden;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 19px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.epubx-context-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-context-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 10px;\n}\n\n.epubx-context-note {\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  line-height: 16px;\n}\n\n.epubx-context-progress-form {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.epubx-context-progress-label {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-progress-input {\n  width: 68px;\n  height: 28px;\n  padding: 0 6px;\n  border-radius: 7px;\n  font-size: 12px;\n  line-height: 18px;\n  text-align: center;\n}\n\n.epubx-context-progress-total {\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 18px;\n  white-space: nowrap;\n}\n\n.epubx-context-clear {\n  display: flex;\n  justify-content: flex-start;\n}\n\n.epubx-book-section {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n}\n\n.epubx-select {\n  width: 100%;\n  height: 36px;\n  min-width: 0;\n  padding: 0 10px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 9px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n}\n\n.epubx-book-card {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 12px 14px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-book-title {\n  margin: 0;\n  font-size: 15px;\n  line-height: 22px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n\n.epubx-book-authors {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-book-meta {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px 12px;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-status {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-status-warn {\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--dsw-alias-state-success-primary);\n}\n\n.epubx-dot-warn {\n  background: var(--dsw-alias-state-warn-primary);\n}\n\n.epubx-book-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 10px;\n  margin-top: 2px;\n}\n\n.epubx-note {\n  margin: 0;\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n\n/* ── Tabs ────────────────────────────────────────────────────────────────── */\n.epubx-tabs {\n  display: flex;\n  gap: 2px;\n  margin-top: 2px;\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n}\n\n.epubx-tab {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 36px;\n  padding: 0 10px;\n  border: 0;\n  border-radius: 8px 8px 0 0;\n  background: transparent;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 500;\n  white-space: nowrap;\n}\n\n.epubx-tab:hover {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-tab[aria-selected='true'] {\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-tab[aria-selected='true']::after {\n  content: '';\n  position: absolute;\n  right: 10px;\n  bottom: -1px;\n  left: 10px;\n  height: 2px;\n  border-radius: 2px 2px 0 0;\n  background: var(--dsw-alias-brand-primary);\n}\n\n.epubx-tab-count {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 20px;\n  height: 18px;\n  padding: 0 5px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 500;\n}\n\n.epubx-tabpanel {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.epubx-tabpanel[hidden] {\n  display: none;\n}\n\n/* ── Search ──────────────────────────────────────────────────────────────── */\n.epubx-search-form {\n  display: flex;\n  align-items: stretch;\n  gap: 8px;\n}\n\n.epubx-search-box {\n  position: relative;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n.epubx-search-box .epubx-input {\n  width: 100%;\n  height: 38px;\n  padding-left: 34px;\n  border-radius: 9px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-search-icon {\n  position: absolute;\n  top: 50%;\n  left: 11px;\n  display: inline-flex;\n  transform: translateY(-50%);\n  color: var(--dsw-alias-label-caption);\n  pointer-events: none;\n}\n\n.epubx-search-submit {\n  flex: none;\n  min-height: 38px;\n  padding: 0 16px;\n  border-radius: 9px;\n}\n\n.epubx-locate-form {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.epubx-locate-input {\n  display: block;\n  width: 100%;\n  min-height: 96px;\n  max-height: 280px;\n  padding: 10px 12px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 1.7;\n  resize: vertical;\n}\n\n.epubx-locate-input::placeholder {\n  color: var(--dsw-alias-label-caption);\n}\n\n.epubx-locate-input:focus {\n  outline: none;\n  border-color: var(--dsw-alias-brand-primary);\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, transparent);\n}\n\n.epubx-locate-input:disabled {\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n\n.epubx-locate-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.epubx-locate-actions .epubx-local-note {\n  margin: 0;\n}\n\n.epubx-locate-submit {\n  flex: none;\n  min-height: 36px;\n  padding: 0 18px;\n}\n\n.epubx-local-note {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n  margin: -2px 0 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-local-note > svg {\n  margin-top: 2px;\n}\n\n.epubx-search-summary {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-search-expanded {\n  margin: 0;\n  padding: 8px 10px;\n  border-radius: 8px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 6%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-placeholder {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 5px;\n  padding: 16px;\n  border: 1px dashed var(--dsw-alias-border-l2);\n  border-radius: 12px;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.epubx-placeholder-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 30px;\n  height: 30px;\n  margin-bottom: 3px;\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-placeholder-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n\n.epubx-placeholder-desc {\n  margin: 0;\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n/* ── Hits ────────────────────────────────────────────────────────────────── */\n.epubx-hits {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 0;\n  margin: 0;\n  list-style: none;\n}\n\n.epubx-hit {\n  overflow: hidden;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1);\n  transition: border-color 0.15s ease, background-color 0.15s ease;\n}\n\n.epubx-hit:hover {\n  border-color: var(--dsw-alias-border-l2);\n}\n\n.epubx-hit-first {\n  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, var(--dsw-alias-border-l1));\n}\n\n.epubx-hit-active {\n  border-color: var(--dsw-alias-brand-primary);\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 4%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-hit-main {\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  gap: 7px;\n  width: 100%;\n  padding: 11px 12px 10px;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.epubx-hit-main:hover {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 4%, transparent);\n}\n\n.epubx-hit-head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 5px 7px;\n  min-width: 0;\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-hit-order {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  min-width: 20px;\n  height: 20px;\n  padding: 0 5px;\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  font-weight: 600;\n}\n\n.epubx-first-badge {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  height: 20px;\n  padding: 0 7px;\n  border-radius: 6px;\n  background: var(--dsw-alias-brand-primary);\n  color: var(--dsw-alias-bg-base);\n  font-size: 11px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.epubx-approx-badge {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  height: 20px;\n  padding: 0 7px;\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 24%, transparent);\n  color: var(--dsw-alias-label-primary);\n  font-size: 11px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.epubx-hit-chapter {\n  min-width: 0;\n  color: var(--dsw-alias-label-primary);\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n\n.epubx-hit-pos {\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  white-space: nowrap;\n}\n\n.epubx-hit-term {\n  min-width: 0;\n  max-width: 100%;\n  margin-left: auto;\n  overflow: hidden;\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.epubx-preview {\n  display: -webkit-box;\n  margin: 0;\n  overflow: hidden;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 1.75;\n  overflow-wrap: anywhere;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 4;\n}\n\n.epubx-preview-match {\n  padding: 1px 1px;\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 36%, transparent);\n  color: var(--dsw-alias-label-primary);\n  font-weight: 600;\n}\n\n.epubx-hit-foot {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 12px 10px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 2%, transparent);\n}\n\n.epubx-hit-foot-note {\n  flex: 1 1 150px;\n  min-width: 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-analysis-state {\n  border-top: 1px solid var(--dsw-alias-border-l1);\n}\n\n.epubx-analysis-progress {\n  padding: 8px 12px 0;\n}\n\n.epubx-analysis-running,\n.epubx-analysis-done,\n.epubx-analysis-error {\n  padding: 9px 12px 10px;\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-analysis-running {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.epubx-analysis-done {\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 7%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-analysis-error {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n/* ── Background analysis queue ───────────────────────────────────────────── */\n.epubx-analysis-queue {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  padding: 10px 11px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 3%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-analysis-queue-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.epubx-analysis-queue-title {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 17px;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n\n.epubx-analysis-queue-count {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 18px;\n  height: 17px;\n  padding: 0 5px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 17px;\n  font-weight: 600;\n}\n\n.epubx-analysis-queue-item {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  padding: 8px 9px;\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 3%, transparent);\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 18px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-analysis-queue-done {\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 7%, transparent);\n}\n\n.epubx-analysis-queue-error {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, transparent);\n}\n\n.epubx-analysis-queue-line {\n  display: flex;\n  align-items: flex-start;\n  gap: 5px;\n  min-width: 0;\n}\n\n.epubx-analysis-queue-line > svg {\n  flex: none;\n  margin-top: 2px;\n}\n\n.epubx-analysis-queue-text {\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n\n.epubx-analysis-queue-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.epubx-analysis-queue-progress {\n  padding: 0;\n}\n\n.epubx-analysis-queue-progress .epubx-progress {\n  height: 4px;\n}\n\n/* ── Analyzed profiles ───────────────────────────────────────────────────── */\n.epubx-profile-book {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 11px 12px;\n  border: 1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, var(--dsw-alias-border-l1));\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 6%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-profile-book-icon {\n  display: flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 30px;\n  height: 30px;\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.epubx-profile-book-main {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.epubx-profile-book-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.epubx-profile-book-label {\n  min-width: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 16px;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n\n.epubx-profile-book-count {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  min-height: 20px;\n  padding: 0 7px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.epubx-profile-book-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 14px;\n  line-height: 21px;\n  font-weight: 700;\n  overflow-wrap: anywhere;\n}\n\n.epubx-profiles {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.epubx-profile {\n  overflow: hidden;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-profile-head {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px 12px 11px;\n}\n\n.epubx-profile-name-btn {\n  align-self: flex-start;\n  max-width: 100%;\n  padding: 0;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font-size: 15px;\n  line-height: 22px;\n  font-weight: 600;\n  text-align: left;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}\n\n.epubx-profile-name-btn:hover {\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n.epubx-alias-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n\n.epubx-alias-caption {\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  line-height: 18px;\n  white-space: nowrap;\n}\n\n.epubx-chip-btn {\n  display: inline-flex;\n  align-items: center;\n  min-height: 24px;\n  max-width: 100%;\n  padding: 0 8px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-base);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  white-space: nowrap;\n  cursor: pointer;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.epubx-chip-btn:hover {\n  border-color: var(--dsw-alias-border-l2);\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, var(--dsw-alias-bg-base));\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-profile-identity {\n  display: -webkit-box;\n  margin: 0;\n  overflow: hidden;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.epubx-profile-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 8px;\n  margin-top: 1px;\n}\n\n.epubx-profile-body {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding: 12px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 1.5%, transparent);\n}\n\n.epubx-field {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.epubx-field-label {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  font-weight: 600;\n}\n\n.epubx-field-text {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 21px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-field-none {\n  margin: 0;\n  color: var(--dsw-alias-label-caption);\n  font-size: 12px;\n  line-height: 18px;\n  font-style: italic;\n  overflow-wrap: anywhere;\n}\n\n.epubx-evidence {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  margin: 6px 0 0;\n  padding: 6px 0 0 10px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n  list-style: none;\n}\n\n.epubx-evidence li {\n  position: relative;\n  padding-left: 10px;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-evidence li::before {\n  content: '“';\n  position: absolute;\n  left: 0;\n  color: var(--dsw-alias-label-caption);\n}\n\n.epubx-rel-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 0;\n  margin: 0;\n  list-style: none;\n}\n\n.epubx-rel-item {\n  min-width: 0;\n}\n\n.epubx-rel-line {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 21px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-rel-target {\n  font-weight: 600;\n}\n\n.epubx-analysis-meta {\n  margin: 0;\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n\n/* ── In-page reader ──────────────────────────────────────────────────────── */\n.epubx-reader {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  background: var(--dsw-alias-bg-base);\n}\n\n.epubx-reader-toolbar {\n  flex: none;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px 12px;\n  min-height: 52px;\n  padding: 10px clamp(16px, 3vw, 28px);\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n  background: var(--dsw-alias-bg-base);\n}\n\n.epubx-reader-heading {\n  display: flex;\n  flex: 1 1 180px;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 0;\n}\n\n.epubx-reader-book {\n  overflow: hidden;\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  line-height: 16px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.epubx-reader-chapter-label {\n  overflow: hidden;\n  color: var(--dsw-alias-label-primary);\n  font-size: 14px;\n  line-height: 20px;\n  font-weight: 600;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.epubx-reader-controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.epubx-chapter-select {\n  height: 28px;\n  max-width: 190px;\n  min-width: 0;\n  padding: 0 6px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 7px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-reader-scroll {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow-y: auto;\n  padding: clamp(22px, 4vw, 44px) clamp(18px, 5vw, 56px) 72px;\n  scrollbar-gutter: stable;\n}\n\n.epubx-reader-body {\n  max-width: 680px;\n  margin: 0 auto;\n}\n\n.epubx-reader-title {\n  margin: 0 0 6px;\n  color: var(--dsw-alias-label-primary);\n  font-size: 22px;\n  line-height: 32px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n\n.epubx-reader-sub {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px 12px;\n  margin: 0 0 24px;\n  color: var(--dsw-alias-label-caption);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-reader-text {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-family: inherit;\n  font-size: 16px;\n  line-height: 2;\n  letter-spacing: 0.01em;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  tab-size: 2;\n}\n\n.epubx-hl {\n  padding: 2px 1px;\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 42%, transparent);\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-warn-primary) 22%, transparent);\n  color: var(--dsw-alias-label-primary);\n  scroll-margin-block: 120px;\n}\n\n.epubx-reader-loading {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding: clamp(22px, 4vw, 44px) clamp(18px, 5vw, 56px);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n}\n\n.epubx-reader-error {\n  margin: clamp(20px, 4vw, 36px) auto;\n  max-width: 520px;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 18px;\n  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 34%, var(--dsw-alias-border-l1));\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 6%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-reader-error .epubx-center-title {\n  font-size: 14px;\n}\n\n.epubx-reader-empty {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 32px;\n  color: var(--dsw-alias-label-secondary);\n  text-align: center;\n}\n\n.epubx-reader-empty-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 54px;\n  height: 54px;\n  margin-bottom: 4px;\n  border-radius: 16px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-reader-empty-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 15px;\n  line-height: 22px;\n  font-weight: 600;\n}\n\n.epubx-reader-empty-desc {\n  max-width: 380px;\n  margin: 0;\n  font-size: 13px;\n  line-height: 20px;\n}\n\n/* ── Narrow layouts ──────────────────────────────────────────────────────── */\n@media (max-width: 980px) {\n  .epubx-rootpill {\n    max-width: 100%;\n  }\n\n  .epubx-workspace {\n    display: flex;\n    flex-direction: column;\n    overflow-y: auto;\n  }\n\n  .epubx-side {\n    flex: none;\n    overflow: visible;\n    border-right: 0;\n    border-bottom: 1px solid var(--dsw-alias-border-l1);\n    padding-bottom: 22px;\n  }\n\n  .epubx-splitter {\n    display: none;\n  }\n\n  .epubx-reader {\n    flex: none;\n    min-height: 420px;\n  }\n\n  .epubx-reader-scroll {\n    overflow: visible;\n  }\n}\n\n@media (max-width: 560px) {\n  .epubx-header {\n    padding-right: 16px;\n    padding-left: 16px;\n  }\n\n  [data-platform='darwin'] .epubx-header {\n    padding-top: calc(20px + var(--dsh-frame-top-clearance, 0px));\n  }\n\n  .epubx-header-actions {\n    flex: 1 1 100%;\n    justify-content: flex-start;\n  }\n\n  .epubx-rootpill {\n    flex: 1 1 100%;\n    max-width: 100%;\n  }\n\n  .epubx-setup-card {\n    padding: 20px;\n  }\n\n  .epubx-search-submit {\n    padding: 0 12px;\n  }\n\n  .epubx-reader-scroll {\n    padding-right: 18px;\n    padding-left: 18px;\n  }\n}\n"
+    const CLIENT_STYLES = ".epubx-page,\n.epubx-page * {\n  box-sizing: border-box;\n}\n\n.epubx-page {\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  min-height: 0;\n  overflow: hidden;\n  color: var(--dsw-alias-label-primary);\n  background: var(--dsw-alias-bg-base);\n  font-size: 14px;\n  line-height: 1.6;\n  text-align: left;\n}\n\n/* Zero-specificity reset: component classes below must be able to set color\n   (a page-scoped type selector used to override .epubx-btn-primary, leaving\n   dark text on the dark primary background). */\n:where(.epubx-page) :where(button, input, select, textarea) {\n  font: inherit;\n  color: inherit;\n}\n\n.epubx-page button {\n  cursor: pointer;\n}\n\n.epubx-page button:disabled {\n  cursor: not-allowed;\n  opacity: 0.55;\n}\n\n.epubx-page :focus-visible {\n  outline: 2px solid var(--dsw-alias-brand-primary);\n  outline-offset: 2px;\n}\n\n.epubx-visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n/* ── Page header ─────────────────────────────────────────────────────────── */\n.epubx-header {\n  flex: none;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px 24px;\n  padding: 24px clamp(20px, 4vw, 40px) 16px;\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n  background: var(--dsw-alias-bg-base);\n}\n\n[data-platform='darwin'] .epubx-header {\n  padding-top: calc(24px + var(--dsh-frame-top-clearance, 0px));\n}\n\n.epubx-titleblock {\n  flex: 1 1 320px;\n  min-width: 0;\n}\n\n.epubx-title-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px 10px;\n}\n\n.epubx-title {\n  margin: 0;\n  min-width: 0;\n  max-width: 100%;\n  font-size: 20px;\n  line-height: 28px;\n  font-weight: 500;\n  overflow-wrap: anywhere;\n}\n\n.epubx-badge {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  height: 22px;\n  padding: 0 8px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 20px;\n  font-weight: 500;\n  white-space: nowrap;\n}\n\n.epubx-subtitle {\n  margin: 3px 0 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-header-actions {\n  display: flex;\n  flex: 0 1 auto;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 8px;\n  min-width: 0;\n}\n\n.epubx-rootpill {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  max-width: min(360px, 38vw);\n  height: 32px;\n  padding: 0 10px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 20px;\n}\n\n.epubx-rootpill-text {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.epubx-top-progress {\n  flex: none;\n  padding: 0 clamp(20px, 4vw, 40px);\n  margin-top: 8px;\n}\n\n/* ── Buttons, inputs and progress ───────────────────────────────────────── */\n.epubx-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  min-height: 32px;\n  padding: 0 12px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 500;\n  white-space: nowrap;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;\n}\n\n.epubx-btn:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-btn-primary,\n.epubx-btn-ai {\n  /* Keep text on the same surface/label tokens as ordinary buttons. Some\n     themes make brand-primary and bg-base equally light, which made the old\n     solid-fill primary button blank; a tinted raised surface stays readable. */\n  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 70%, var(--dsw-alias-border-l2));\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, var(--dsw-alias-bg-layer-1));\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-btn-primary:hover:not(:disabled),\n.epubx-btn-ai:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, var(--dsw-alias-bg-layer-1));\n  border-color: var(--dsw-alias-brand-primary);\n}\n\n.epubx-btn-ghost {\n  border-color: transparent;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.epubx-btn-ghost:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-btn-sm {\n  min-height: 28px;\n  padding: 0 9px;\n  border-radius: 7px;\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-input {\n  height: 34px;\n  min-width: 0;\n  padding: 0 10px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-base);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n}\n\n.epubx-input::placeholder {\n  color: var(--dsw-alias-label-caption);\n}\n\n.epubx-input:focus {\n  outline: none;\n  border-color: var(--dsw-alias-brand-primary);\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, transparent);\n}\n\n.epubx-input:disabled {\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n\n.epubx-input-grow {\n  flex: 1 1 280px;\n}\n\n.epubx-field-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n\n.epubx-label {\n  display: block;\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  font-weight: 600;\n  letter-spacing: 0.01em;\n}\n\n.epubx-progress {\n  position: relative;\n  flex: none;\n  width: 100%;\n  height: 3px;\n  overflow: hidden;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 10%, transparent);\n}\n\n.epubx-progress-bar {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  left: 0;\n  width: 36%;\n  border-radius: inherit;\n  background: var(--dsw-alias-brand-primary);\n  animation: epubx-indeterminate 1.35s ease-in-out infinite;\n}\n\n@keyframes epubx-indeterminate {\n  0% { transform: translateX(-110%); }\n  55% { transform: translateX(150%); }\n  100% { transform: translateX(300%); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .epubx-progress-bar {\n    width: 100%;\n    opacity: 0.5;\n    animation: none;\n  }\n}\n\n/* ── Notices and inline feedback ─────────────────────────────────────────── */\n.epubx-notices {\n  flex: none;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px clamp(20px, 4vw, 40px) 0;\n}\n\n.epubx-banner {\n  display: flex;\n  align-items: flex-start;\n  gap: 8px;\n  padding: 9px 10px 9px 12px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n}\n\n.epubx-banner-icon {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  margin-top: 2px;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-banner-text {\n  flex: 1 1 auto;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n\n.epubx-banner-close {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 24px;\n  height: 24px;\n  margin-top: -2px;\n  padding: 0;\n  border: 0;\n  border-radius: 6px;\n  background: transparent;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-banner-close:hover {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-banner-success {\n  border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 32%, var(--dsw-alias-border-l1));\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 7%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-banner-success .epubx-banner-icon {\n  color: var(--dsw-alias-state-success-primary);\n}\n\n.epubx-banner-error {\n  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 36%, var(--dsw-alias-border-l1));\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-banner-error .epubx-banner-icon {\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.epubx-banner-warn {\n  border-color: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 38%, var(--dsw-alias-border-l1));\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 7%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-banner-warn .epubx-banner-icon {\n  color: var(--dsw-alias-state-warn-primary);\n}\n\n.epubx-inline-error {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  margin: 0;\n  padding: 8px 10px;\n  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 34%, var(--dsw-alias-border-l1));\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, var(--dsw-alias-bg-layer-1));\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-inline-loading {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 10px 12px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n/* ── First-run setup and centered states ─────────────────────────────────── */\n.epubx-setup-wrap {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 32px 20px 52px;\n}\n\n.epubx-setup-card {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  width: min(660px, 100%);\n  padding: 28px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 16px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-setup-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 44px;\n  height: 44px;\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 8%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-setup-title {\n  margin: 0;\n  font-size: 18px;\n  line-height: 26px;\n  font-weight: 600;\n}\n\n.epubx-setup-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 21px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-setup-field {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  margin-top: 4px;\n}\n\n.epubx-setup-hint {\n  margin: 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-center-state {\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: auto;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 32px 20px 52px;\n}\n\n.epubx-center-card {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n  width: min(460px, 100%);\n  padding: 24px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 14px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-center-title {\n  margin: 0;\n  font-size: 16px;\n  line-height: 24px;\n  font-weight: 600;\n}\n\n.epubx-center-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n}\n\n/* ── Settings panel ──────────────────────────────────────────────────────── */\n.epubx-settings {\n  flex: none;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin: 12px clamp(16px, 3vw, 32px) 0;\n  padding: 14px 16px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-settings-title {\n  margin: 0;\n  font-size: 14px;\n  line-height: 20px;\n  font-weight: 600;\n}\n\n.epubx-settings-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n/* ── Main two-pane workspace ─────────────────────────────────────────────── */\n.epubx-workspace {\n  flex: 1 1 auto;\n  min-width: 0;\n  min-height: 0;\n  display: grid;\n  grid-template-columns: minmax(0, min(var(--epubx-side-width, 500px), calc(100% - 470px))) 10px minmax(0, 1fr);\n  overflow: hidden;\n}\n\n.epubx-side {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  min-width: 0;\n  min-height: 0;\n  overflow-y: auto;\n  padding: 16px clamp(14px, 2vw, 20px) 28px;\n  background: var(--dsw-alias-bg-base);\n  scrollbar-gutter: stable;\n}\n\n.epubx-splitter {\n  position: relative;\n  z-index: 2;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 10px;\n  border-right: 1px solid var(--dsw-alias-border-l1);\n  border-left: 1px solid var(--dsw-alias-border-l1);\n  background: var(--dsw-alias-bg-base);\n  color: var(--dsw-alias-label-caption);\n  cursor: col-resize;\n  touch-action: none;\n  user-select: none;\n}\n\n.epubx-splitter-grip {\n  width: 3px;\n  height: 38px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent);\n  transition: background-color 0.15s ease, height 0.15s ease;\n}\n\n.epubx-splitter:hover .epubx-splitter-grip,\n.epubx-splitter:focus-visible .epubx-splitter-grip {\n  height: 54px;\n  background: var(--dsw-alias-brand-primary);\n}\n\n.epubx-splitter:focus-visible {\n  outline: 2px solid var(--dsw-alias-brand-primary);\n  outline-offset: -2px;\n}\n\n/* ── Persistent chat reading context ─────────────────────────────────────── */\n.epubx-context-card {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  padding: 11px 12px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 3%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-context-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.epubx-context-title {\n  display: inline-flex;\n  align-items: center;\n  gap: 5px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 17px;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n\n.epubx-context-badge {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  min-height: 20px;\n  padding: 0 7px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 6%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.epubx-context-badge-limited,\n.epubx-context-badge-warn {\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 22%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-context-book {\n  display: -webkit-box;\n  margin: 0;\n  overflow: hidden;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 19px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.epubx-context-desc {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-context-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 10px;\n}\n\n.epubx-context-note {\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  line-height: 16px;\n}\n\n.epubx-context-progress-form {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.epubx-context-progress-label {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-progress-input {\n  width: 68px;\n  height: 28px;\n  padding: 0 6px;\n  border-radius: 7px;\n  font-size: 12px;\n  line-height: 18px;\n  text-align: center;\n}\n\n.epubx-context-progress-total {\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 18px;\n  white-space: nowrap;\n}\n\n.epubx-context-clear {\n  display: flex;\n  justify-content: flex-start;\n}\n\n.epubx-book-section {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n}\n\n.epubx-select {\n  width: 100%;\n  height: 36px;\n  min-width: 0;\n  padding: 0 10px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 9px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 500;\n  text-overflow: ellipsis;\n}\n\n/* ── Book picker: flat list / display-only category folders ─────────────── */\n.epubx-book-picker-head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 10px;\n  min-width: 0;\n}\n\n.epubx-view-switch {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 2px;\n  padding: 2px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 8px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-view-btn {\n  min-height: 24px;\n  padding: 0 8px;\n  border: 0;\n  border-radius: 6px;\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 500;\n  white-space: nowrap;\n}\n\n.epubx-view-btn:hover:not(:disabled) {\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-view-btn.is-active {\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 13%, var(--dsw-alias-bg-base));\n  color: var(--dsw-alias-label-primary);\n  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dsw-alias-brand-primary) 32%, transparent);\n}\n\n.epubx-group-picker {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  min-width: 0;\n}\n\n.epubx-group-toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n\n.epubx-group-intro {\n  margin: 0;\n  padding: 8px 10px;\n  border: 1px dashed var(--dsw-alias-border-l2);\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 60%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-group-shelves {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  min-width: 0;\n}\n\n.epubx-group-shelf {\n  min-width: 0;\n  overflow: hidden;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-group-shelf-ungrouped {\n  border-style: dashed;\n  background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 60%, var(--dsw-alias-bg-base));\n}\n\n.epubx-group-head {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  min-width: 0;\n  padding-right: 5px;\n}\n\n.epubx-group-toggle {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: center;\n  gap: 5px;\n  min-width: 0;\n  min-height: 36px;\n  padding: 5px 4px 5px 8px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  text-align: left;\n}\n\n.epubx-group-toggle:hover {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);\n}\n\n.epubx-group-toggle > svg:first-child {\n  flex: none;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-group-toggle > svg:nth-child(2) {\n  flex: none;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.epubx-group-name {\n  min-width: 0;\n  overflow: hidden;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 600;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.epubx-group-count {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  min-width: 20px;\n  height: 18px;\n  padding: 0 6px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  line-height: 18px;\n  font-variant-numeric: tabular-nums;\n}\n\n.epubx-group-current {\n  flex: none;\n  color: var(--dsw-alias-brand-primary);\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 600;\n}\n\n.epubx-group-actions {\n  display: flex;\n  flex: none;\n  align-items: center;\n  gap: 2px;\n}\n\n.epubx-icon-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 26px;\n  height: 26px;\n  padding: 0;\n  border: 0;\n  border-radius: 6px;\n  background: transparent;\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-icon-btn:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-icon-btn-danger:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent);\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.epubx-group-books {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  margin: 0;\n  padding: 4px 6px 6px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n  list-style: none;\n}\n\n.epubx-group-books li {\n  min-width: 0;\n  margin: 0;\n}\n\n.epubx-group-book {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n  width: 100%;\n  min-width: 0;\n  padding: 6px 7px 6px 8px;\n  border: 0;\n  border-radius: 7px;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  text-align: left;\n}\n\n.epubx-group-book:hover {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);\n}\n\n.epubx-group-book.is-selected {\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 11%, transparent);\n}\n\n.epubx-group-book-mark {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 15px;\n  height: 19px;\n  color: var(--dsw-alias-brand-primary);\n}\n\n.epubx-group-book-text {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 0;\n}\n\n.epubx-group-book-title {\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 19px;\n  font-weight: 500;\n  overflow-wrap: anywhere;\n}\n\n.epubx-group-book.is-selected .epubx-group-book-title {\n  font-weight: 600;\n}\n\n.epubx-group-book-authors {\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  line-height: 16px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-group-empty {\n  margin: 0;\n  padding: 3px 10px 10px 31px;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 18px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-group-form {\n  display: flex;\n  flex: 1 1 100%;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n\n.epubx-group-rename {\n  padding: 6px 6px 6px 8px;\n}\n\n.epubx-group-name-input {\n  flex: 1 1 140px;\n  height: 30px;\n  font-size: 12px;\n}\n\n.epubx-group-form-error {\n  flex: 1 1 100%;\n  margin: 0;\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 11px;\n  line-height: 16px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-group-confirm {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin: 0 6px 6px;\n  padding: 9px 10px;\n  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 34%, var(--dsw-alias-border-l1));\n  border-radius: 8px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, var(--dsw-alias-bg-base));\n}\n\n.epubx-group-confirm p {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 18px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-group-confirm p.epubx-group-confirm-error {\n  color: var(--dsw-alias-state-error-primary);\n  font-size: 11px;\n  line-height: 16px;\n}\n\n.epubx-group-confirm-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.epubx-btn-danger {\n  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 40%, var(--dsw-alias-border-l2));\n  background: transparent;\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.epubx-btn-danger:hover:not(:disabled) {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 10%, transparent);\n}\n\n.epubx-book-assign {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n\n.epubx-assign-label {\n  flex: none;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  font-weight: 600;\n}\n\n.epubx-group-assign-select {\n  flex: 1 1 auto;\n  height: 32px;\n}\n\n.epubx-groups-note {\n  line-height: 16px;\n}\n\n.epubx-book-card {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 12px 14px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-book-title {\n  margin: 0;\n  font-size: 15px;\n  line-height: 22px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n\n.epubx-book-authors {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-book-meta {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px 12px;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-status {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-status-warn {\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-dot {\n  flex: none;\n  width: 7px;\n  height: 7px;\n  border-radius: 50%;\n  background: var(--dsw-alias-state-success-primary);\n}\n\n.epubx-dot-warn {\n  background: var(--dsw-alias-state-warn-primary);\n}\n\n.epubx-book-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 6px 10px;\n  margin-top: 2px;\n}\n\n.epubx-note {\n  margin: 0;\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n\n/* ── Tabs ────────────────────────────────────────────────────────────────── */\n.epubx-tabs {\n  display: flex;\n  gap: 2px;\n  margin-top: 2px;\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n}\n\n.epubx-tab {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-height: 36px;\n  padding: 0 10px;\n  border: 0;\n  border-radius: 8px 8px 0 0;\n  background: transparent;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 500;\n  white-space: nowrap;\n}\n\n.epubx-tab:hover {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-tab[aria-selected='true'] {\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-tab[aria-selected='true']::after {\n  content: '';\n  position: absolute;\n  right: 10px;\n  bottom: -1px;\n  left: 10px;\n  height: 2px;\n  border-radius: 2px 2px 0 0;\n  background: var(--dsw-alias-brand-primary);\n}\n\n.epubx-tab-count {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 20px;\n  height: 18px;\n  padding: 0 5px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 8%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 500;\n}\n\n.epubx-tabpanel {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  min-width: 0;\n}\n\n.epubx-tabpanel[hidden] {\n  display: none;\n}\n\n/* ── Search ──────────────────────────────────────────────────────────────── */\n.epubx-search-form {\n  display: flex;\n  align-items: stretch;\n  gap: 8px;\n}\n\n.epubx-search-box {\n  position: relative;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n.epubx-search-box .epubx-input {\n  width: 100%;\n  height: 38px;\n  padding-left: 34px;\n  border-radius: 9px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-search-icon {\n  position: absolute;\n  top: 50%;\n  left: 11px;\n  display: inline-flex;\n  transform: translateY(-50%);\n  color: var(--dsw-alias-label-caption);\n  pointer-events: none;\n}\n\n.epubx-search-submit {\n  flex: none;\n  min-height: 38px;\n  padding: 0 16px;\n  border-radius: 9px;\n}\n\n.epubx-locate-form {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n\n.epubx-locate-input {\n  display: block;\n  width: 100%;\n  min-height: 96px;\n  max-height: 280px;\n  padding: 10px 12px;\n  border: 1px solid var(--dsw-alias-border-l2);\n  border-radius: 10px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 1.7;\n  resize: vertical;\n}\n\n.epubx-locate-input::placeholder {\n  color: var(--dsw-alias-label-caption);\n}\n\n.epubx-locate-input:focus {\n  outline: none;\n  border-color: var(--dsw-alias-brand-primary);\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-brand-primary) 14%, transparent);\n}\n\n.epubx-locate-input:disabled {\n  opacity: 0.6;\n  cursor: not-allowed;\n}\n\n.epubx-locate-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.epubx-locate-actions .epubx-local-note {\n  margin: 0;\n}\n\n.epubx-locate-submit {\n  flex: none;\n  min-height: 36px;\n  padding: 0 18px;\n}\n\n.epubx-local-note {\n  display: flex;\n  align-items: flex-start;\n  gap: 6px;\n  margin: -2px 0 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-local-note > svg {\n  margin-top: 2px;\n}\n\n.epubx-search-summary {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-search-expanded {\n  margin: 0;\n  padding: 8px 10px;\n  border-radius: 8px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 6%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-placeholder {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 5px;\n  padding: 16px;\n  border: 1px dashed var(--dsw-alias-border-l2);\n  border-radius: 12px;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.epubx-placeholder-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 30px;\n  height: 30px;\n  margin-bottom: 3px;\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-placeholder-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 20px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n\n.epubx-placeholder-desc {\n  margin: 0;\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n/* ── Hits ────────────────────────────────────────────────────────────────── */\n.epubx-hits {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  padding: 0;\n  margin: 0;\n  list-style: none;\n}\n\n.epubx-hit {\n  overflow: hidden;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1);\n  transition: border-color 0.15s ease, background-color 0.15s ease;\n}\n\n.epubx-hit:hover {\n  border-color: var(--dsw-alias-border-l2);\n}\n\n.epubx-hit-first {\n  border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, var(--dsw-alias-border-l1));\n}\n\n.epubx-hit-active {\n  border-color: var(--dsw-alias-brand-primary);\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 4%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-hit-main {\n  display: flex;\n  flex-direction: column;\n  align-items: stretch;\n  gap: 7px;\n  width: 100%;\n  padding: 11px 12px 10px;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  color: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.epubx-hit-main:hover {\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 4%, transparent);\n}\n\n.epubx-hit-head {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 5px 7px;\n  min-width: 0;\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-hit-order {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  min-width: 20px;\n  height: 20px;\n  padding: 0 5px;\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  font-weight: 600;\n}\n\n.epubx-first-badge {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  height: 20px;\n  padding: 0 7px;\n  border-radius: 6px;\n  background: var(--dsw-alias-brand-primary);\n  color: var(--dsw-alias-bg-base);\n  font-size: 11px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.epubx-approx-badge {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  height: 20px;\n  padding: 0 7px;\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 24%, transparent);\n  color: var(--dsw-alias-label-primary);\n  font-size: 11px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.epubx-hit-chapter {\n  min-width: 0;\n  color: var(--dsw-alias-label-primary);\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n\n.epubx-hit-pos {\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  white-space: nowrap;\n}\n\n.epubx-hit-term {\n  min-width: 0;\n  max-width: 100%;\n  margin-left: auto;\n  overflow: hidden;\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.epubx-preview {\n  display: -webkit-box;\n  margin: 0;\n  overflow: hidden;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 1.75;\n  overflow-wrap: anywhere;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 4;\n}\n\n.epubx-preview-match {\n  padding: 1px 1px;\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 36%, transparent);\n  color: var(--dsw-alias-label-primary);\n  font-weight: 600;\n}\n\n.epubx-hit-foot {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n  padding: 8px 12px 10px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 2%, transparent);\n}\n\n.epubx-hit-foot-note {\n  flex: 1 1 150px;\n  min-width: 0;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 11px;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-analysis-state {\n  border-top: 1px solid var(--dsw-alias-border-l1);\n}\n\n.epubx-analysis-progress {\n  padding: 8px 12px 0;\n}\n\n.epubx-analysis-running,\n.epubx-analysis-done,\n.epubx-analysis-error {\n  padding: 9px 12px 10px;\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-analysis-running {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.epubx-analysis-done {\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 7%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-analysis-error {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, transparent);\n  color: var(--dsw-alias-label-primary);\n}\n\n/* ── Background analysis queue ───────────────────────────────────────────── */\n.epubx-analysis-queue {\n  display: flex;\n  flex-direction: column;\n  gap: 7px;\n  padding: 10px 11px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 3%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-analysis-queue-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.epubx-analysis-queue-title {\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 17px;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n\n.epubx-analysis-queue-count {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 18px;\n  height: 17px;\n  padding: 0 5px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 17px;\n  font-weight: 600;\n}\n\n.epubx-analysis-queue-item {\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n  padding: 8px 9px;\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 3%, transparent);\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n  line-height: 18px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-analysis-queue-done {\n  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 7%, transparent);\n}\n\n.epubx-analysis-queue-error {\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 7%, transparent);\n}\n\n.epubx-analysis-queue-line {\n  display: flex;\n  align-items: flex-start;\n  gap: 5px;\n  min-width: 0;\n}\n\n.epubx-analysis-queue-line > svg {\n  flex: none;\n  margin-top: 2px;\n}\n\n.epubx-analysis-queue-text {\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n\n.epubx-analysis-queue-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.epubx-analysis-queue-progress {\n  padding: 0;\n}\n\n.epubx-analysis-queue-progress .epubx-progress {\n  height: 4px;\n}\n\n/* ── Analyzed profiles ───────────────────────────────────────────────────── */\n.epubx-profile-book {\n  display: flex;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 11px 12px;\n  border: 1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 24%, var(--dsw-alias-border-l1));\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 6%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-profile-book-icon {\n  display: flex;\n  flex: none;\n  align-items: center;\n  justify-content: center;\n  width: 30px;\n  height: 30px;\n  border-radius: 9px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);\n  color: var(--dsw-alias-brand-primary);\n}\n\n.epubx-profile-book-main {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.epubx-profile-book-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.epubx-profile-book-label {\n  min-width: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 16px;\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}\n\n.epubx-profile-book-count {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  min-height: 20px;\n  padding: 0 7px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, transparent);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  line-height: 18px;\n  font-weight: 600;\n  white-space: nowrap;\n}\n\n.epubx-profile-book-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 14px;\n  line-height: 21px;\n  font-weight: 700;\n  overflow-wrap: anywhere;\n}\n\n.epubx-profiles {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.epubx-profile {\n  overflow: hidden;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 12px;\n  background: var(--dsw-alias-bg-layer-1);\n}\n\n.epubx-profile-head {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 12px 12px 11px;\n}\n\n.epubx-profile-name-btn {\n  align-self: flex-start;\n  max-width: 100%;\n  padding: 0;\n  border: 0;\n  border-radius: 4px;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font-size: 15px;\n  line-height: 22px;\n  font-weight: 600;\n  text-align: left;\n  overflow-wrap: anywhere;\n  cursor: pointer;\n}\n\n.epubx-profile-name-btn:hover {\n  text-decoration: underline;\n  text-underline-offset: 3px;\n}\n\n.epubx-alias-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n\n.epubx-alias-caption {\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  line-height: 18px;\n  white-space: nowrap;\n}\n\n.epubx-chip-btn {\n  display: inline-flex;\n  align-items: center;\n  min-height: 24px;\n  max-width: 100%;\n  padding: 0 8px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 999px;\n  background: var(--dsw-alias-bg-base);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  white-space: nowrap;\n  cursor: pointer;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.epubx-chip-btn:hover {\n  border-color: var(--dsw-alias-border-l2);\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, var(--dsw-alias-bg-base));\n  color: var(--dsw-alias-label-primary);\n}\n\n.epubx-profile-identity {\n  display: -webkit-box;\n  margin: 0;\n  overflow: hidden;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n  overflow-wrap: anywhere;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 2;\n}\n\n.epubx-profile-actions {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px 8px;\n  margin-top: 1px;\n}\n\n.epubx-profile-body {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding: 12px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 1.5%, transparent);\n}\n\n.epubx-field {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  min-width: 0;\n}\n\n.epubx-field-label {\n  margin: 0;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n  font-weight: 600;\n}\n\n.epubx-field-text {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 21px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-field-none {\n  margin: 0;\n  color: var(--dsw-alias-label-caption);\n  font-size: 12px;\n  line-height: 18px;\n  font-style: italic;\n  overflow-wrap: anywhere;\n}\n\n.epubx-evidence {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  margin: 6px 0 0;\n  padding: 6px 0 0 10px;\n  border-top: 1px solid var(--dsw-alias-border-l1);\n  list-style: none;\n}\n\n.epubx-evidence li {\n  position: relative;\n  padding-left: 10px;\n  color: var(--dsw-alias-label-tertiary);\n  font-size: 12px;\n  line-height: 19px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-evidence li::before {\n  content: '“';\n  position: absolute;\n  left: 0;\n  color: var(--dsw-alias-label-caption);\n}\n\n.epubx-rel-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  padding: 0;\n  margin: 0;\n  list-style: none;\n}\n\n.epubx-rel-item {\n  min-width: 0;\n}\n\n.epubx-rel-line {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 13px;\n  line-height: 21px;\n  overflow-wrap: anywhere;\n}\n\n.epubx-rel-target {\n  font-weight: 600;\n}\n\n.epubx-analysis-meta {\n  margin: 0;\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  line-height: 17px;\n  overflow-wrap: anywhere;\n}\n\n/* ── In-page reader ──────────────────────────────────────────────────────── */\n.epubx-reader {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  min-height: 0;\n  background: var(--dsw-alias-bg-base);\n}\n\n.epubx-reader-toolbar {\n  flex: none;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px 12px;\n  min-height: 52px;\n  padding: 10px clamp(16px, 3vw, 28px);\n  border-bottom: 1px solid var(--dsw-alias-border-l1);\n  background: var(--dsw-alias-bg-base);\n}\n\n.epubx-reader-heading {\n  display: flex;\n  flex: 1 1 180px;\n  flex-direction: column;\n  gap: 1px;\n  min-width: 0;\n}\n\n.epubx-reader-book {\n  overflow: hidden;\n  color: var(--dsw-alias-label-caption);\n  font-size: 11px;\n  line-height: 16px;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.epubx-reader-chapter-label {\n  overflow: hidden;\n  color: var(--dsw-alias-label-primary);\n  font-size: 14px;\n  line-height: 20px;\n  font-weight: 600;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.epubx-reader-controls {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 6px;\n}\n\n.epubx-chapter-select {\n  height: 28px;\n  max-width: 190px;\n  min-width: 0;\n  padding: 0 6px;\n  border: 1px solid var(--dsw-alias-border-l1);\n  border-radius: 7px;\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-reader-scroll {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow-y: auto;\n  padding: clamp(22px, 4vw, 44px) clamp(18px, 5vw, 56px) 72px;\n  scrollbar-gutter: stable;\n}\n\n.epubx-reader-body {\n  max-width: 680px;\n  margin: 0 auto;\n}\n\n.epubx-reader-title {\n  margin: 0 0 6px;\n  color: var(--dsw-alias-label-primary);\n  font-size: 22px;\n  line-height: 32px;\n  font-weight: 600;\n  overflow-wrap: anywhere;\n}\n\n.epubx-reader-sub {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 4px 12px;\n  margin: 0 0 24px;\n  color: var(--dsw-alias-label-caption);\n  font-size: 12px;\n  line-height: 18px;\n}\n\n.epubx-reader-text {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-family: inherit;\n  font-size: 16px;\n  line-height: 2;\n  letter-spacing: 0.01em;\n  white-space: pre-wrap;\n  overflow-wrap: anywhere;\n  tab-size: 2;\n}\n\n.epubx-hl {\n  padding: 2px 1px;\n  border-radius: 3px;\n  background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 42%, transparent);\n  box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-warn-primary) 22%, transparent);\n  color: var(--dsw-alias-label-primary);\n  scroll-margin-block: 120px;\n}\n\n.epubx-reader-loading {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  padding: clamp(22px, 4vw, 44px) clamp(18px, 5vw, 56px);\n  color: var(--dsw-alias-label-secondary);\n  font-size: 13px;\n  line-height: 20px;\n}\n\n.epubx-reader-error {\n  margin: clamp(20px, 4vw, 36px) auto;\n  max-width: 520px;\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n  padding: 18px;\n  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-error-primary) 34%, var(--dsw-alias-border-l1));\n  border-radius: 12px;\n  background: color-mix(in srgb, var(--dsw-alias-state-error-primary) 6%, var(--dsw-alias-bg-layer-1));\n}\n\n.epubx-reader-error .epubx-center-title {\n  font-size: 14px;\n}\n\n.epubx-reader-empty {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  padding: 32px;\n  color: var(--dsw-alias-label-secondary);\n  text-align: center;\n}\n\n.epubx-reader-empty-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 54px;\n  height: 54px;\n  margin-bottom: 4px;\n  border-radius: 16px;\n  background: color-mix(in srgb, var(--dsw-alias-label-primary) 5%, transparent);\n  color: var(--dsw-alias-label-tertiary);\n}\n\n.epubx-reader-empty-title {\n  margin: 0;\n  color: var(--dsw-alias-label-primary);\n  font-size: 15px;\n  line-height: 22px;\n  font-weight: 600;\n}\n\n.epubx-reader-empty-desc {\n  max-width: 380px;\n  margin: 0;\n  font-size: 13px;\n  line-height: 20px;\n}\n\n/* ── Narrow layouts ──────────────────────────────────────────────────────── */\n@media (max-width: 980px) {\n  .epubx-rootpill {\n    max-width: 100%;\n  }\n\n  .epubx-workspace {\n    display: flex;\n    flex-direction: column;\n    overflow-y: auto;\n  }\n\n  .epubx-side {\n    flex: none;\n    overflow: visible;\n    border-right: 0;\n    border-bottom: 1px solid var(--dsw-alias-border-l1);\n    padding-bottom: 22px;\n  }\n\n  .epubx-splitter {\n    display: none;\n  }\n\n  .epubx-reader {\n    flex: none;\n    min-height: 420px;\n  }\n\n  .epubx-reader-scroll {\n    overflow: visible;\n  }\n}\n\n@media (max-width: 560px) {\n  .epubx-header {\n    padding-right: 16px;\n    padding-left: 16px;\n  }\n\n  [data-platform='darwin'] .epubx-header {\n    padding-top: calc(20px + var(--dsh-frame-top-clearance, 0px));\n  }\n\n  .epubx-header-actions {\n    flex: 1 1 100%;\n    justify-content: flex-start;\n  }\n\n  .epubx-rootpill {\n    flex: 1 1 100%;\n    max-width: 100%;\n  }\n\n  .epubx-setup-card {\n    padding: 20px;\n  }\n\n  .epubx-search-submit {\n    padding: 0 12px;\n  }\n\n  .epubx-reader-scroll {\n    padding-right: 18px;\n    padding-left: 18px;\n  }\n}\n"
 
 const DICT_ZH = {
   'nav.label': 'EPUB 人物检索',
   'page.title': 'EPUB 人物检索',
   'page.badge': '本地索引',
-  'page.subtitle': '书库分夹管理 · 检索只查本地索引 · 仅点击“AI 分析”时调用模型',
+  'page.subtitle': '展示分组不改书库目录 · 检索只查本地索引 · 仅点击“AI 分析”时调用模型',
   'boot.loading': '正在读取本地书库…',
   'boot.errorTitle': '无法读取本地书库',
   'boot.retry': '重试',
@@ -65,6 +65,32 @@ const DICT_ZH = {
   'books.rebuilding': '正在重建索引…',
   'books.rebuildSuccess': '已从章节文本重建本地索引（{chapters} 个目录单元，约 {chars} 字）。',
   'books.folderNote': '每本书一个文件夹，可整夹移动或备份。',
+  'groups.viewAria': '书籍选择视图',
+  'groups.viewFlat': '列表',
+  'groups.viewGrouped': '分类文件夹',
+  'groups.new': '新建分类',
+  'groups.create': '创建',
+  'groups.save': '保存',
+  'groups.saving': '保存中…',
+  'groups.namePlaceholder': '分类名称，例如：悬疑推理',
+  'groups.createAria': '新分类的名称',
+  'groups.renameAria': '分类名称',
+  'groups.rename': '重命名分类',
+  'groups.renameNamed': '重命名分类“{name}”',
+  'groups.delete': '删除分类',
+  'groups.deleteNamed': '删除分类“{name}”',
+  'groups.deleteTitle': '确认删除分类',
+  'groups.deleteConfirm': '删除分类“{name}”？书不会被删除，只会回到“未分组”。',
+  'groups.expand': '展开分类',
+  'groups.collapse': '收起分类',
+  'groups.ungrouped': '未分组',
+  'groups.empty': '还没有分类。新建一个分类，再选中书籍，把它放进所属分类。',
+  'groups.emptyGroup': '这个分类还没有书。先选中一本书，再在“所属分类”里选这里。',
+  'groups.emptyUngrouped': '所有书都已经放进分类了。',
+  'groups.assignLabel': '所属分类',
+  'groups.current': '当前',
+  'groups.shelfAria': '分类：{name}，{count} 本书',
+  'groups.displayNote': '分类只用于这里的展示和选书，不会移动、重命名或改动书库文件夹。',
   'tabs.ariaLabel': '人物检索、已分析人物与原文定位',
   'tab.search': '人物检索',
   'tab.profiles': '已分析人物',
@@ -287,13 +313,22 @@ const DICT_ZH = {
   'error.epubNoText': '未能从这本 EPUB 中提取到可读正文（可能是纯图片、加密或格式不受支持）。',
   'error.epubEncrypted': '该 EPUB 受 DRM 或加密保护，无法读取正文。',
   'error.bookCorrupt': '这本书的本地记录损坏，无法打开。',
+  'error.groupNameRequired': '请输入分类名称。',
+  'error.groupNameTooLong': '分类名称不能超过 40 个字符。',
+  'error.groupNameDuplicate': '已经有同名分类，请换一个名称。',
+  'error.groupNameInvalid': '分类名称不能包含控制字符。',
+  'error.groupBookDuplicate': '同一本书只能放在一个分类里。',
+  'error.groupIdInvalid': '分类标识无效或重复，请刷新页面后重试。',
+  'error.groupViewInvalid': '书籍视图设置无效。',
+  'error.bookGroupsInvalid': '分类数据格式无效，请重试。',
+  'error.bookGroupsLimit': '最多可以创建 100 个分类。',
 }
 
 const DICT_EN = {
   'nav.label': 'EPUB character search',
   'page.title': 'EPUB character search',
   'page.badge': 'Local index',
-  'page.subtitle': 'One folder per book · Search reads only the local index · The model runs only when you click AI analysis',
+  'page.subtitle': 'Display groups never change library folders · Search reads only the local index · The model runs only when you click AI analysis',
   'boot.loading': 'Reading the local library…',
   'boot.errorTitle': 'Could not read the local library',
   'boot.retry': 'Retry',
@@ -347,6 +382,32 @@ const DICT_EN = {
   'books.rebuilding': 'Rebuilding index…',
   'books.rebuildSuccess': 'Rebuilt the local index from chapter text ({chapters} units, about {chars} characters).',
   'books.folderNote': 'One folder per book; move or back up the whole folder.',
+  'groups.viewAria': 'Book picker view',
+  'groups.viewFlat': 'List',
+  'groups.viewGrouped': 'Category folders',
+  'groups.new': 'New category',
+  'groups.create': 'Create',
+  'groups.save': 'Save',
+  'groups.saving': 'Saving…',
+  'groups.namePlaceholder': 'Category name, e.g. Mystery',
+  'groups.createAria': 'Name of the new category',
+  'groups.renameAria': 'Category name',
+  'groups.rename': 'Rename category',
+  'groups.renameNamed': 'Rename category “{name}”',
+  'groups.delete': 'Delete category',
+  'groups.deleteNamed': 'Delete category “{name}”',
+  'groups.deleteTitle': 'Confirm category deletion',
+  'groups.deleteConfirm': 'Delete the category “{name}”? No book is deleted; its books return to “Ungrouped”.',
+  'groups.expand': 'Expand category',
+  'groups.collapse': 'Collapse category',
+  'groups.ungrouped': 'Ungrouped',
+  'groups.empty': 'No categories yet. Create one, then select a book and choose it under “Category”.',
+  'groups.emptyGroup': 'This category is empty. Select a book, then choose this category under “Category”.',
+  'groups.emptyUngrouped': 'Every book is in a category.',
+  'groups.assignLabel': 'Category',
+  'groups.current': 'Current',
+  'groups.shelfAria': 'Category: {name}, {count} book(s)',
+  'groups.displayNote': 'Categories only change how books are shown and picked here. Library folders are not moved, renamed, or changed.',
   'tabs.ariaLabel': 'Character search, analyzed characters, and source locator',
   'tab.search': 'Character search',
   'tab.profiles': 'Analyzed characters',
@@ -569,6 +630,15 @@ const DICT_EN = {
   'error.epubNoText': 'No readable text could be extracted from this EPUB (it may be image-only, encrypted, or unsupported).',
   'error.epubEncrypted': 'This EPUB is protected by DRM or encryption, so its text cannot be read.',
   'error.bookCorrupt': 'This book’s local record is damaged and cannot be opened.',
+  'error.groupNameRequired': 'Enter a category name.',
+  'error.groupNameTooLong': 'Category names can be at most 40 characters.',
+  'error.groupNameDuplicate': 'A category with that name already exists. Choose another name.',
+  'error.groupNameInvalid': 'Category names cannot contain control characters.',
+  'error.groupBookDuplicate': 'A book can be in only one category.',
+  'error.groupIdInvalid': 'The category id is invalid or duplicated. Refresh the page and try again.',
+  'error.groupViewInvalid': 'The book view setting is invalid.',
+  'error.bookGroupsInvalid': 'The category data is invalid. Please try again.',
+  'error.bookGroupsLimit': 'You can create at most 100 categories.',
 }
 
 const { useState, useEffect, useRef, useMemo } = React
@@ -731,6 +801,15 @@ const ERROR_KEYS = {
   EPUB_NO_TEXT: 'error.epubNoText',
   EPUB_ENCRYPTED: 'error.epubEncrypted',
   BOOK_CORRUPT: 'error.bookCorrupt',
+  GROUP_NAME_REQUIRED: 'error.groupNameRequired',
+  GROUP_NAME_TOO_LONG: 'error.groupNameTooLong',
+  GROUP_NAME_DUPLICATE: 'error.groupNameDuplicate',
+  GROUP_NAME_INVALID: 'error.groupNameInvalid',
+  GROUP_BOOK_DUPLICATE: 'error.groupBookDuplicate',
+  GROUP_ID_INVALID: 'error.groupIdInvalid',
+  GROUP_VIEW_INVALID: 'error.groupViewInvalid',
+  BOOK_GROUPS_INVALID: 'error.bookGroupsInvalid',
+  BOOK_GROUPS_LIMIT: 'error.bookGroupsLimit',
 }
 
 function errorText(t, error) {
@@ -1081,7 +1160,76 @@ function normalizeState(payload) {
     books: Array.isArray(payload.books) ? payload.books : [],
     warnings: Array.isArray(payload.warnings) ? payload.warnings : [],
     readingContext: normalizeReadingContext(payload.readingContext),
+    bookGroups: normalizeBookGroups(payload.bookGroups),
   }
+}
+
+const BOOK_GROUPS_SCHEMA = 1
+const BOOK_GROUP_NAME_LIMIT = 40
+const BOOK_GROUPS_LIMIT = 100
+const BOOK_GROUP_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/
+
+/**
+ * Shape display-only categories for rendering/saving. A book can be in at
+ * most one category; the ungrouped shelf is derived from everything else.
+ */
+function normalizeBookGroups(raw) {
+  const source = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
+  const groups = []
+  const seenIds = new Set()
+  const assigned = new Set()
+  for (const item of Array.isArray(source.groups) ? source.groups : []) {
+    if (groups.length >= BOOK_GROUPS_LIMIT) break
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue
+    if (typeof item.id !== 'string' || !BOOK_GROUP_ID_PATTERN.test(item.id) || seenIds.has(item.id)) continue
+    if (typeof item.name !== 'string') continue
+    const name = Array.from(item.name.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim())
+      .slice(0, BOOK_GROUP_NAME_LIMIT).join('')
+    if (!name || groups.some((group) => group.name.toLocaleLowerCase() === name.toLocaleLowerCase())) continue
+    const bookIds = []
+    for (const bookId of Array.isArray(item.bookIds) ? item.bookIds : []) {
+      if (typeof bookId !== 'string' || !bookId || assigned.has(bookId)) continue
+      assigned.add(bookId)
+      bookIds.push(bookId)
+    }
+    seenIds.add(item.id)
+    groups.push({ id: item.id, name, bookIds })
+  }
+  return {
+    schema: BOOK_GROUPS_SCHEMA,
+    groups,
+    viewMode: source.viewMode === 'grouped' ? 'grouped' : 'flat',
+  }
+}
+
+/** Folders shown in the grouped book picker, in saved order. */
+function bookGroupShelves(books, rawBookGroups) {
+  const list = Array.isArray(books) ? books.filter((book) => book && typeof book.id === 'string') : []
+  const byId = new Map(list.map((book) => [book.id, book]))
+  const placed = new Set()
+  const shelves = normalizeBookGroups(rawBookGroups).groups.map((group) => {
+    const members = []
+    for (const bookId of group.bookIds) {
+      const book = byId.get(bookId)
+      if (!book || placed.has(bookId)) continue
+      placed.add(bookId)
+      members.push(book)
+    }
+    return { id: group.id, name: group.name, kind: 'group', books: members }
+  })
+  return {
+    shelves,
+    ungrouped: { id: '__ungrouped__', name: null, kind: 'ungrouped', books: list.filter((book) => !placed.has(book.id)) },
+  }
+}
+
+function bookGroupIdFor(rawBookGroups, bookId) {
+  const group = normalizeBookGroups(rawBookGroups).groups.find((item) => item.bookIds.includes(bookId))
+  return group ? group.id : null
+}
+
+function createBookGroupId() {
+  return `group-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
 }
 
 /**
@@ -1136,6 +1284,18 @@ function Icon({ name, size = 16 }) {
     case 'folder':
       return h('svg', common,
         h('path', { d: 'M3.5 7.5C3.5 6.4 4.4 5.5 5.5 5.5H9.2L11.2 8H18.5C19.6 8 20.5 8.9 20.5 10V17.3C20.5 18.4 19.6 19.3 18.5 19.3H5.5C4.4 19.3 3.5 18.4 3.5 17.3V7.5Z' }))
+    case 'plus':
+      return h('svg', common, h('path', { d: 'M12 5V19' }), h('path', { d: 'M5 12H19' }))
+    case 'pencil':
+      return h('svg', common,
+        h('path', { d: 'M4.5 19.5L5.3 15.6L16.1 4.8L19.2 7.9L8.4 18.7L4.5 19.5Z' }),
+        h('path', { d: 'M13.7 7.2L16.8 10.3' }))
+    case 'trash':
+      return h('svg', common,
+        h('path', { d: 'M4.8 6.8H19.2' }),
+        h('path', { d: 'M9.2 6.8V4.5H14.8V6.8' }),
+        h('path', { d: 'M6.8 6.8L7.8 19.5H16.2L17.2 6.8' }),
+        h('path', { d: 'M10.2 10.2V16' }), h('path', { d: 'M13.8 10.2V16' }))
     case 'upload':
       return h('svg', common,
         h('path', { d: 'M12 15.5V4.8' }),
@@ -1544,6 +1704,12 @@ function EpubSearchPage({ t, pickDirectory }) {
   const [locateError, setLocateError] = useState(null)
   const [sideWidth, setSideWidth] = useState(readStoredSideWidth)
   const [pageIntent, setPageIntent] = useState(null)
+  // Display-only book categories. See book-groups.json in the plugin data
+  // directory; these never change the library folders on disk.
+  const [collapsedGroups, setCollapsedGroups] = useState({})
+  const [groupForm, setGroupForm] = useState(null)
+  const [groupSaving, setGroupSaving] = useState(false)
+  const [groupError, setGroupError] = useState(null)
 
   const fileInputRef = useRef(null)
   const markRef = useRef(null)
@@ -1644,6 +1810,9 @@ function EpubSearchPage({ t, pickDirectory }) {
     setLocateResults(null)
     setLocateSearching(false)
     setLocateError(null)
+    setGroupForm(null)
+    setGroupError(null)
+    setCollapsedGroups({})
   }
 
   function selectBook(bookId) {
@@ -2404,19 +2573,350 @@ function EpubSearchPage({ t, pickDirectory }) {
       h('p', { className: 'epubx-placeholder-desc' }, description))
   }
 
+  function adoptBookGroups(raw) {
+    const bookGroups = normalizeBookGroups(raw)
+    setState((previous) => previous ? { ...previous, bookGroups } : previous)
+    return bookGroups
+  }
+
+  /**
+   * Save the whole display-only grouping state. Controls are disabled while
+   * this is in flight, and a failure keeps the previous visible grouping so
+   * the page never shows categories that were not persisted.
+   */
+  async function persistBookGroups(next) {
+    if (groupSaving) return false
+    setGroupSaving(true)
+    setGroupError(null)
+    try {
+      const payload = await apiPost('book-groups-save', { groups: next.groups, viewMode: next.viewMode })
+      adoptBookGroups(payload.bookGroups)
+      return true
+    } catch (error) {
+      if (error && error.name === 'AbortError') return false
+      setGroupError(error)
+      return false
+    } finally {
+      setGroupSaving(false)
+    }
+  }
+
+  function cancelGroupForm() {
+    if (groupSaving) return
+    setGroupForm(null)
+    setGroupError(null)
+  }
+
+  function changeBookView(viewMode) {
+    if (!state || groupSaving) return
+    const current = normalizeBookGroups(state.bookGroups)
+    if (current.viewMode === viewMode) return
+    setGroupForm(null)
+    setGroupError(null)
+    persistBookGroups({ ...current, viewMode })
+  }
+
+  function startCreateGroup() {
+    setGroupError(null)
+    setGroupForm({ mode: 'create', name: '' })
+  }
+
+  function startRenameGroup(group) {
+    setGroupError(null)
+    setGroupForm({ mode: 'rename', groupId: group.id, name: group.name })
+  }
+
+  function requestDeleteGroup(group) {
+    setGroupError(null)
+    setCollapsedGroups((previous) => previous[group.id] ? { ...previous, [group.id]: false } : previous)
+    setGroupForm({ mode: 'delete', groupId: group.id })
+  }
+
+  function changeGroupName(value) {
+    setGroupError(null)
+    setGroupForm((previous) => previous && previous.mode !== 'delete' ? { ...previous, name: value } : previous)
+  }
+
+  function toggleGroupShelf(shelfId) {
+    setCollapsedGroups((previous) => ({ ...previous, [shelfId]: !previous[shelfId] }))
+  }
+
+  function validateGroupDraft(rawName, groups, exceptId = null) {
+    const name = String(rawName || '').replace(/\s+/g, ' ').trim()
+    if (!name) return { name, error: { code: 'GROUP_NAME_REQUIRED', message: '' } }
+    if (Array.from(name).length > BOOK_GROUP_NAME_LIMIT) {
+      return { name, error: { code: 'GROUP_NAME_TOO_LONG', message: '' } }
+    }
+    const key = name.toLocaleLowerCase()
+    if (groups.some((group) => group.id !== exceptId && group.name.toLocaleLowerCase() === key)) {
+      return { name, error: { code: 'GROUP_NAME_DUPLICATE', message: '' } }
+    }
+    return { name, error: null }
+  }
+
+  async function submitGroupForm(event) {
+    if (event && typeof event.preventDefault === 'function') event.preventDefault()
+    if (!state || !groupForm || groupForm.mode === 'delete' || groupSaving) return
+    const current = normalizeBookGroups(state.bookGroups)
+    const form = groupForm
+    const draft = validateGroupDraft(form.name, current.groups, form.mode === 'rename' ? form.groupId : null)
+    if (draft.error) {
+      setGroupError(draft.error)
+      return
+    }
+    let groups
+    if (form.mode === 'create') {
+      if (current.groups.length >= BOOK_GROUPS_LIMIT) {
+        setGroupError({ code: 'BOOK_GROUPS_LIMIT', message: '' })
+        return
+      }
+      groups = [...current.groups, { id: createBookGroupId(), name: draft.name, bookIds: [] }]
+    } else if (form.mode === 'rename') {
+      const target = current.groups.find((group) => group.id === form.groupId)
+      if (!target) {
+        setGroupForm(null)
+        return
+      }
+      if (target.name === draft.name) {
+        setGroupForm(null)
+        return
+      }
+      groups = current.groups.map((group) => group.id === target.id ? { ...group, name: draft.name } : group)
+    } else {
+      return
+    }
+    if (await persistBookGroups({ ...current, groups })) setGroupForm(null)
+  }
+
+  async function confirmDeleteGroup() {
+    if (!state || groupSaving || !groupForm || groupForm.mode !== 'delete') return
+    const current = normalizeBookGroups(state.bookGroups)
+    const removedId = groupForm.groupId
+    const groups = current.groups.filter((group) => group.id !== removedId)
+    if (groups.length === current.groups.length) {
+      setGroupForm(null)
+      return
+    }
+    if (!(await persistBookGroups({ ...current, groups }))) return
+    setGroupForm(null)
+    setCollapsedGroups((previous) => {
+      if (!(removedId in previous)) return previous
+      const next = { ...previous }
+      delete next[removedId]
+      return next
+    })
+  }
+
+  function moveSelectedBook(event) {
+    const bookId = selectedBookId
+    const targetId = (event && event.target && event.target.value) ? event.target.value : null
+    if (!state || !bookId || groupSaving) return
+    const current = normalizeBookGroups(state.bookGroups)
+    if (bookGroupIdFor(current, bookId) === targetId) return
+    const groups = current.groups.map((group) => {
+      const withoutBook = group.bookIds.filter((id) => id !== bookId)
+      return { ...group, bookIds: group.id === targetId ? [...withoutBook, bookId] : withoutBook }
+    })
+    persistBookGroups({ ...current, groups })
+  }
+
+  function renderGroupNameForm() {
+    if (!groupForm || groupForm.mode === 'delete') return null
+    const creating = groupForm.mode === 'create'
+    return h('form', {
+      key: creating ? 'create-group-form' : `rename-group-form-${groupForm.groupId}`,
+      className: `epubx-group-form ${creating ? 'epubx-group-create' : 'epubx-group-rename'}`,
+      onSubmit: submitGroupForm,
+      noValidate: true,
+    },
+    h('input', {
+      className: 'epubx-input epubx-group-name-input',
+      type: 'text',
+      value: groupForm.name || '',
+      maxLength: BOOK_GROUP_NAME_LIMIT,
+      placeholder: t('groups.namePlaceholder'),
+      'aria-label': creating ? t('groups.createAria') : t('groups.renameAria'),
+      disabled: groupSaving,
+      autoFocus: true,
+      autoComplete: 'off',
+      onChange: (event) => changeGroupName(event.target.value),
+      onKeyDown: (event) => {
+        if (event.key === 'Escape' && !groupSaving) {
+          event.preventDefault()
+          cancelGroupForm()
+        }
+      },
+    }),
+    h('button', {
+      type: 'submit', className: 'epubx-btn epubx-btn-primary epubx-btn-sm',
+      disabled: groupSaving || !String(groupForm.name || '').trim(),
+    }, groupSaving ? t('groups.saving') : creating ? t('groups.create') : t('groups.save')),
+    h('button', {
+      type: 'button', className: 'epubx-btn epubx-btn-sm epubx-btn-ghost',
+      disabled: groupSaving, onClick: cancelGroupForm,
+    }, t('common.cancel')),
+    groupError ? h('p', { key: 'form-error', className: 'epubx-group-form-error', role: 'alert' }, textError(groupError)) : null)
+  }
+
+  function renderGroupShelf(shelf, ungrouped) {
+    const collapsed = Boolean(collapsedGroups[shelf.id])
+    const name = ungrouped ? t('groups.ungrouped') : shelf.name
+    const count = shelf.books.length
+    const containsSelected = Boolean(selectedBookId && shelf.books.some((book) => book.id === selectedBookId))
+    const renaming = Boolean(groupForm && groupForm.mode === 'rename' && groupForm.groupId === shelf.id)
+    const deleting = Boolean(groupForm && groupForm.mode === 'delete' && groupForm.groupId === shelf.id)
+    const parts = []
+    if (renaming) {
+      parts.push(renderGroupNameForm())
+    } else {
+      parts.push(h('div', { key: 'head', className: 'epubx-group-head' },
+        h('button', {
+          type: 'button', className: 'epubx-group-toggle',
+          'aria-expanded': collapsed ? 'false' : 'true',
+          title: collapsed ? t('groups.expand') : t('groups.collapse'),
+          onClick: () => toggleGroupShelf(shelf.id),
+        },
+        h(Icon, { name: collapsed ? 'chevronRight' : 'chevronDown', size: 13 }),
+        h(Icon, { name: 'folder', size: 15 }),
+        h('span', { className: 'epubx-group-name', title: name }, name),
+        h('span', { className: 'epubx-group-count' }, formatNumber(count))),
+        containsSelected ? h('span', { key: 'current', className: 'epubx-group-current', title: selectedBook ? selectedBook.title : '' }, t('groups.current')) : null,
+        !ungrouped ? h('div', { key: 'actions', className: 'epubx-group-actions' },
+          h('button', {
+            type: 'button', className: 'epubx-icon-btn', disabled: groupSaving,
+            title: t('groups.rename'), 'aria-label': t('groups.renameNamed', { name }),
+            onClick: () => startRenameGroup(shelf),
+          }, h(Icon, { name: 'pencil', size: 13 })),
+          h('button', {
+            type: 'button', className: 'epubx-icon-btn epubx-icon-btn-danger', disabled: groupSaving,
+            title: t('groups.delete'), 'aria-label': t('groups.deleteNamed', { name }),
+            onClick: () => requestDeleteGroup(shelf),
+          }, h(Icon, { name: 'trash', size: 13 }))) : null))
+    }
+    if (deleting) {
+      parts.push(h('div', {
+        key: 'delete-confirm', className: 'epubx-group-confirm', role: 'alertdialog', 'aria-label': t('groups.deleteTitle'),
+        onKeyDown: (event) => {
+          if (event.key === 'Escape' && !groupSaving) {
+            event.preventDefault()
+            cancelGroupForm()
+          }
+        },
+      },
+        h('p', null, t('groups.deleteConfirm', { name })),
+        groupError ? h('p', { key: 'confirm-error', className: 'epubx-group-confirm-error', role: 'alert' }, textError(groupError)) : null,
+        h('div', { className: 'epubx-group-confirm-actions' },
+          h('button', {
+            type: 'button', className: 'epubx-btn epubx-btn-sm epubx-btn-danger',
+            disabled: groupSaving, onClick: confirmDeleteGroup,
+          }, t('groups.delete')),
+          h('button', {
+            type: 'button', className: 'epubx-btn epubx-btn-sm epubx-btn-ghost',
+            disabled: groupSaving, autoFocus: true, onClick: cancelGroupForm,
+          }, t('common.cancel')))))
+    }
+    if (!collapsed) {
+      if (shelf.books.length === 0) {
+        parts.push(h('p', { key: 'empty', className: 'epubx-group-empty' },
+          ungrouped ? t('groups.emptyUngrouped') : t('groups.emptyGroup')))
+      } else {
+        parts.push(h('ul', { key: 'books', className: 'epubx-group-books' }, shelf.books.map((book) => {
+          const active = book.id === selectedBookId
+          const authors = Array.isArray(book.authors) ? book.authors.filter(Boolean).join(' / ') : ''
+          return h('li', { key: book.id },
+            h('button', {
+              type: 'button',
+              'data-book-id': book.id,
+              className: `epubx-group-book${active ? ' is-selected' : ''}`,
+              'aria-current': active ? 'true' : undefined,
+              title: authors ? `${book.title} — ${authors}` : book.title,
+              onClick: () => { if (!groupSaving) selectBook(book.id) },
+            },
+            h('span', { className: 'epubx-group-book-mark', 'aria-hidden': true },
+              active ? h(Icon, { name: 'check', size: 13 }) : null),
+            h('span', { className: 'epubx-group-book-text' },
+              h('span', { className: 'epubx-group-book-title' }, book.title),
+              authors ? h('span', { className: 'epubx-group-book-authors' }, authors) : null)))
+        })))
+      }
+    }
+    return h('section', {
+      key: `shelf-${shelf.id}`,
+      'data-group-id': shelf.id,
+      className: `epubx-group-shelf${ungrouped ? ' epubx-group-shelf-ungrouped' : ''}`,
+      'aria-label': t('groups.shelfAria', { name, count: formatNumber(count) }),
+    }, parts)
+  }
+
+  function renderBookGroupPicker(bookGroups, shelves) {
+    const parts = []
+    if (groupForm && groupForm.mode === 'create') {
+      parts.push(h('div', { key: 'create', className: 'epubx-group-toolbar' }, renderGroupNameForm()))
+    } else {
+      parts.push(h('div', { key: 'toolbar', className: 'epubx-group-toolbar' },
+        h('button', {
+          type: 'button', className: 'epubx-btn epubx-btn-sm', disabled: groupSaving || bookGroups.groups.length >= BOOK_GROUPS_LIMIT,
+          onClick: startCreateGroup,
+        }, h(Icon, { name: 'plus', size: 13 }), t('groups.new'))))
+    }
+    if (selectedBook && bookGroups.groups.length > 0) {
+      parts.push(h('div', { key: 'assign', className: 'epubx-book-assign' },
+        h('label', { className: 'epubx-assign-label', htmlFor: 'epubx-book-group-select' }, t('groups.assignLabel')),
+        h('select', {
+          id: 'epubx-book-group-select', className: 'epubx-select epubx-group-assign-select',
+          value: bookGroupIdFor(bookGroups, selectedBook.id) || '',
+          disabled: groupSaving,
+          onChange: moveSelectedBook,
+        },
+        h('option', { value: '' }, t('groups.ungrouped')),
+        bookGroups.groups.map((group) => h('option', { key: group.id, value: group.id }, group.name)))))
+    }
+    if (bookGroups.groups.length === 0) {
+      parts.push(h('p', { key: 'no-groups', className: 'epubx-group-intro' }, t('groups.empty')))
+    }
+    const shelfNodes = shelves.shelves.map((shelf) => renderGroupShelf(shelf, false))
+    if (shelves.ungrouped.books.length > 0 || shelves.shelves.length === 0) {
+      shelfNodes.push(renderGroupShelf(shelves.ungrouped, true))
+    }
+    parts.push(h('div', { key: 'shelves', className: 'epubx-group-shelves' }, shelfNodes))
+    parts.push(h('p', { key: 'display-note', className: 'epubx-note epubx-groups-note' }, t('groups.displayNote')))
+    return h('div', { key: 'group-picker', className: 'epubx-group-picker' }, parts)
+  }
+
   function renderBooksSection() {
     const children = []
-    children.push(h('label', { key: 'label', className: 'epubx-label', htmlFor: 'epubx-book-select' }, t('books.selectLabel')))
+    const bookGroups = normalizeBookGroups(state ? state.bookGroups : null)
+    const groupedView = bookGroups.viewMode === 'grouped'
+    children.push(h('div', { key: 'heading', className: 'epubx-book-picker-head' },
+      h('label', { className: 'epubx-label', htmlFor: groupedView ? undefined : 'epubx-book-select' }, t('books.selectLabel')),
+      books.length > 0 ? h('div', { className: 'epubx-view-switch', role: 'group', 'aria-label': t('groups.viewAria') },
+        h('button', {
+          type: 'button', className: `epubx-view-btn${!groupedView ? ' is-active' : ''}`,
+          'aria-pressed': !groupedView ? 'true' : 'false', disabled: groupSaving,
+          onClick: () => changeBookView('flat'),
+        }, t('groups.viewFlat')),
+        h('button', {
+          type: 'button', className: `epubx-view-btn${groupedView ? ' is-active' : ''}`,
+          'aria-pressed': groupedView ? 'true' : 'false', disabled: groupSaving,
+          onClick: () => changeBookView('grouped'),
+        }, t('groups.viewGrouped'))) : null))
+    if (groupError && !groupForm) {
+      children.push(h('p', { key: 'group-error', className: 'epubx-inline-error', role: 'alert' }, textError(groupError)))
+    }
     if (books.length > 0) {
-      children.push(h('select', {
-        key: 'select',
-        id: 'epubx-book-select',
-        className: 'epubx-select',
-        value: selectedBookId || '',
-        disabled: importing,
-        onChange: (event) => { if (event.target.value) selectBook(event.target.value) },
-      }, books.map((book) => h('option', { key: book.id, value: book.id },
-        book.authors && book.authors.length > 0 ? `${book.title} — ${book.authors.join('、')}` : book.title))))
+      if (groupedView) {
+        children.push(renderBookGroupPicker(bookGroups, bookGroupShelves(books, bookGroups)))
+      } else {
+        children.push(h('select', {
+          key: 'select',
+          id: 'epubx-book-select',
+          className: 'epubx-select',
+          value: selectedBookId || '',
+          disabled: importing,
+          onChange: (event) => { if (event.target.value) selectBook(event.target.value) },
+        }, books.map((book) => h('option', { key: book.id, value: book.id },
+          book.authors && book.authors.length > 0 ? `${book.title} — ${book.authors.join('、')}` : book.title))))
+      }
     }
     if (books.length === 0) {
       children.push(renderPlaceholder('book', t('books.emptyTitle'), t('books.emptyDesc'), 'empty'))
@@ -2464,7 +2964,10 @@ function EpubSearchPage({ t, pickDirectory }) {
       children.push(h('div', { key: 'loading', className: 'epubx-inline-loading', role: 'status' },
         h(ProgressBar, { label: t('progress.book') }), h('span', null, t('reader.loadingBook'))))
     }
-    return h('section', { className: 'epubx-book-section', 'aria-label': t('books.label') }, children)
+    return h('section', {
+      className: 'epubx-book-section', 'aria-label': t('books.label'),
+      'aria-busy': groupSaving ? 'true' : undefined,
+    }, children)
   }
 
   function renderTabs() {
@@ -3051,8 +3554,8 @@ const TOOL_VIEW_STYLES = [
   '.epubx-toolcard-badge-bypass { background: color-mix(in srgb, var(--dsw-alias-state-warn-primary) 22%, transparent); color: var(--dsw-alias-label-primary); }',
   '.epubx-toolcard-dot { color: var(--dsw-alias-label-tertiary); font-size: 12px; font-weight: 400; }',
   '.epubx-toolcard-book { margin-top: 1px; overflow: hidden; color: var(--dsw-alias-label-tertiary); font-size: 11px; line-height: 17px; text-overflow: ellipsis; white-space: nowrap; }',
-  '.epubx-toolcard-open { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 5px; min-height: 28px; margin-left: auto; padding: 0 10px; border: 1px solid var(--dsw-alias-brand-primary); border-radius: 7px; background: var(--dsw-alias-brand-primary); color: var(--dsw-alias-bg-base); font: inherit; font-size: 12px; line-height: 18px; font-weight: 500; white-space: nowrap; cursor: pointer; }',
-  '.epubx-toolcard-open:hover { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 86%, var(--dsw-alias-bg-base)); border-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 86%, var(--dsw-alias-bg-base)); }',
+  '.epubx-toolcard-open { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 5px; min-height: 28px; margin-left: auto; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--dsw-alias-brand-primary) 70%, var(--dsw-alias-border-l2)); border-radius: 7px; background: color-mix(in srgb, var(--dsw-alias-brand-primary) 12%, var(--dsw-alias-bg-layer-1)); color: var(--dsw-alias-label-primary); font: inherit; font-size: 12px; line-height: 18px; font-weight: 500; white-space: nowrap; cursor: pointer; }',
+  '.epubx-toolcard-open:hover { background: color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, var(--dsw-alias-bg-layer-1)); border-color: var(--dsw-alias-brand-primary); }',
   '.epubx-toolcard-open:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }',
   '.epubx-toolcard-running, .epubx-toolcard-error, .epubx-toolcard-summary { color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }',
   '.epubx-toolcard-error { color: var(--dsw-alias-state-error-primary); }',

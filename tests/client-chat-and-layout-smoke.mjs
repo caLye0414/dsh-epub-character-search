@@ -9,19 +9,24 @@ const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..')
 const src = (name) => readFileSync(path.join(root, 'src/client', name), 'utf8')
 
-// 1. The original page-scoped `button { color: inherit }` reset had higher
-// specificity than .epubx-btn-primary, producing dark text on the dark primary
-// button. Keep the reset at zero specificity and the primary text explicit.
+// 1. The page-scoped `button { color: inherit }` reset must stay at zero
+// specificity. Primary buttons use a brand-tinted surface with label text so
+// they remain readable even in custom themes where brand and bg-base are both
+// near-white (the old solid brand fill + bg-base text became blank there).
 const css = src('styles.css')
 assert.match(css, /:where\(\.epubx-page\) :where\(button, input, select, textarea\)\s*\{[^}]*color:\s*inherit;/s,
   'type reset is zero-specificity and covers textarea')
 assert.ok(!/\.epubx-page button,/.test(css), 'old high-specificity button reset is gone')
 const primaryRule = css.match(/\.epubx-btn-primary,\s*\n\.epubx-btn-ai\s*\{([^}]*)\}/s)
 assert.ok(primaryRule, 'primary/ai button rule exists')
-assert.match(primaryRule[1], /background:\s*var\(--dsw-alias-brand-primary\)/,
-  'primary background uses theme brand fill')
-assert.match(primaryRule[1], /color:\s*var\(--dsw-alias-bg-base\)/,
-  'primary foreground explicitly contrasts with the dark/light brand fill')
+assert.match(primaryRule[1], /background:\s*color-mix\(in srgb, var\(--dsw-alias-brand-primary\) 12%, var\(--dsw-alias-bg-layer-1\)\)/,
+  'primary background uses a brand-tinted raised surface')
+assert.match(primaryRule[1], /color:\s*var\(--dsw-alias-label-primary\)/,
+  'primary foreground uses label text on the surface instead of bg-base')
+assert.ok(!/color:\s*var\(--dsw-alias-bg-base\)/.test(primaryRule[1]),
+  'primary text does not rely on bg-base, which can equal the brand fill in custom themes')
+assert.match(css, /\.epubx-btn-primary:hover:not\(:disabled\),\s*\n\.epubx-btn-ai:hover:not\(:disabled\)\s*\{[^}]*background:\s*color-mix\(in srgb, var\(--dsw-alias-brand-primary\) 22%, var\(--dsw-alias-bg-layer-1\)\)/s,
+  'primary hover keeps the readable label on a stronger brand tint')
 assert.match(css, /\.epubx-workspace\s*\{[^}]*min\(var\(--epubx-side-width, 500px\), calc\(100% - 470px\)\)/s,
   'wider 500px default side panel with a reader width reserved')
 assert.match(css, /\.epubx-reader-body\s*\{[^}]*max-width:\s*680px/s, 'reader measure is slightly narrower')
@@ -95,7 +100,12 @@ assert.ok(collectText(preparing).includes('EPUB 本地检索'))
 assert.ok(collectText(preparing).includes('正在本地索引中查询“哈利”'))
 assert.equal(findAll(preparing, (n) => n.type === 'button').length, 0, 'no open button while running')
 assert.ok(TOOL_VIEW_STYLES.includes('.epubx-toolcard-open'), 'tool card has its own scoped button styles')
-assert.ok(TOOL_VIEW_STYLES.includes('color: var(--dsw-alias-bg-base)'), 'chat card open button uses contrasting foreground token')
+const toolOpenRule = TOOL_VIEW_STYLES.match(/\.epubx-toolcard-open \{([^}]*)\}/)
+assert.ok(toolOpenRule, 'chat card open button rule exists')
+assert.ok(toolOpenRule[1].includes('color: var(--dsw-alias-label-primary)'),
+  'chat card open button keeps readable label text on a brand-tinted surface')
+assert.ok(!toolOpenRule[1].includes('color: var(--dsw-alias-bg-base)'),
+  'chat card open button no longer relies on bg-base for text in custom themes')
 assert.ok(TOOL_VIEW_STYLES.includes('.epubx-toolcard-preview'), 'chat card styles include the source preview block')
 assert.ok(TOOL_VIEW_STYLES.includes('.epubx-toolcard-book') && TOOL_VIEW_STYLES.includes('text-overflow: ellipsis'), 'long book titles are confined to a small ellipsized line')
 
