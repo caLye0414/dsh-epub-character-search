@@ -43,13 +43,14 @@ context.globalThis = context
 vm.createContext(context)
 vm.runInContext(
   [src('locales.js'), src('core.js'), src('components.js'), src('app.js'),
-    'this.__test = { EpubSearchPage, HitCard, ProfileCard, NoticeBanner, DICT_ZH, DICT_EN, profileMatchesArchive, profileArchiveTexts, normalizeKey, ANALYSIS_JOB_POLL_MS, ANALYSIS_JOB_LOST_GRACE_MS, mergeAnalysisJobs, reconcileAnalysisJobs, analysisJobMatchesQuery, latestAnalysisJob, analysisStateForQuery, mergeProfileIntoSavedList, mergeSavedProfiles, normalizeDismissedAnalysisJobs, readStoredDismissedAnalysisJobs, storeDismissedAnalysisJobs };'].join('\n'),
+    'this.__test = { EpubSearchPage, HitCard, ProfileCard, NoticeBanner, DICT_ZH, DICT_EN, profileMatchesArchive, profileArchiveTexts, normalizeKey, ANALYSIS_JOB_POLL_MS, ANALYSIS_JOB_LOST_GRACE_MS, mergeAnalysisJobs, reconcileAnalysisJobs, analysisJobMatchesQuery, latestAnalysisJob, analysisStateForQuery, mergeProfileIntoSavedList, mergeSavedProfiles, mergeProfilesForBook, savedProfilesForBook, preferredBookId, normalizeDismissedAnalysisJobs, readStoredDismissedAnalysisJobs, storeDismissedAnalysisJobs };'].join('\n'),
   context,
 )
 const {
   EpubSearchPage, profileMatchesArchive, profileArchiveTexts, normalizeKey,
   ANALYSIS_JOB_POLL_MS, ANALYSIS_JOB_LOST_GRACE_MS, mergeAnalysisJobs, reconcileAnalysisJobs, analysisJobMatchesQuery, latestAnalysisJob,
   analysisStateForQuery, mergeProfileIntoSavedList, mergeSavedProfiles,
+  mergeProfilesForBook, savedProfilesForBook, preferredBookId,
   normalizeDismissedAnalysisJobs, readStoredDismissedAnalysisJobs, storeDismissedAnalysisJobs,
 } = context.__test
 const t = (key, params) => {
@@ -84,7 +85,7 @@ assert.equal(findAll(bootTree, (n) => n.props.role === 'progressbar' || n.type?.
 assert.ok(!collectText(bootTree).includes('书库设置'))
 const initial = [...initialValues]
 assert.equal(initial.length, 40, 'state hook count')
-assert.equal(hookIndex, 59, '40 states + 11 refs + memo + 7 effects')
+assert.equal(hookIndex, 58, '40 states + 10 refs + memo + 7 effects')
 assert.equal(initial[34], '', 'locate input starts empty')
 assert.equal(initial[38], 500, 'wider default side panel')
 
@@ -151,7 +152,7 @@ base[2] = false
 base[5] = '/tmp/epubx-library'
 base[10] = 'book-1'
 base[11] = { book: bookSummary, chapters, index: { status: 'ready', builtAt: bookSummary.indexBuiltAt, stats: { chapters: 2, chars: 620 } } }
-base[14] = [profile]
+base[14] = { 'book-1': [profile] }
 base[17] = []
 base[20] = '小哈'
 base[21] = '小哈'
@@ -168,7 +169,7 @@ overrides = base
 hookIndex = 0
 const workspaceTree = EpubSearchPage({ t, pickDirectory: async () => null })
 const workspaceText = collectText(workspaceTree)
-for (const expected of ['EPUB 人物检索', '本地索引', '测试之书：雾港来信', '测试作者', '人物检索', '已分析人物', '原文定位', '只查询本地索引，不调用 AI', '共找到 7 次命中', '已匹配已分析人物“哈利·波特”', '这里只列出并搜索本书已保存的人物档案', '每本书一个文件夹']) {
+for (const expected of ['EPUB 人物检索', '本地索引', '测试之书：雾港来信', '测试作者', '人物检索', '已分析人物', '原文定位', '只查询本地索引，不调用 AI', '共找到 7 次命中', '已匹配已分析人物“哈利·波特”', '按书名归类', '每本书一个文件夹']) {
   assert.ok(workspaceText.includes(expected), `workspace render includes ${expected}`)
 }
 assert.ok(!workspaceText.includes('正在导入 EPUB'))
@@ -253,6 +254,24 @@ assert.equal(staleList[0].identity.summary, '新摘要', 'a stale whole-list res
 const newerIncoming = { ...profile, updatedAt: '2026-12-20T10:00:00.000Z', identity: { summary: '更新', evidence: ['他今年十一岁'] } }
 assert.equal(mergeSavedProfiles([refreshedProfile], [newerIncoming])[0].identity.summary, '更新', 'a newer profile from the server wins')
 assert.equal(mergeSavedProfiles([], [profile, refreshedProfile]).length, 1, 'duplicate ids collapse to the newer profile')
+const otherBookProfile = { ...profile, id: 'character-other-book', name: '另一册的人物', aliases: ['另一册'], analyzedFrom: ['另一册'] }
+const profilesAfterFirstBook = mergeProfilesForBook({}, 'book-1', [profile])
+assert.deepEqual(Object.keys(profilesAfterFirstBook), ['book-1'])
+const profilesAfterSecondBook = mergeProfilesForBook(profilesAfterFirstBook, 'book-2', [otherBookProfile])
+assert.deepEqual(Object.keys(profilesAfterSecondBook).sort(), ['book-1', 'book-2'], 'each book keeps its own archive bucket')
+assert.equal(savedProfilesForBook(profilesAfterSecondBook, 'book-1').map((item) => item.name).join(','), '哈利·波特')
+assert.equal(savedProfilesForBook(profilesAfterSecondBook, 'book-2').map((item) => item.name).join(','), '另一册的人物')
+assert.equal(savedProfilesForBook(profilesAfterSecondBook, 'book-3').length, 0, 'an unopened book has no borrowed profiles')
+assert.equal(savedProfilesForBook(profilesAfterSecondBook, null).length, 0, 'no selected book means no profiles')
+assert.equal(profilesAfterFirstBook['book-1'].map((item) => item.id).join(','), profile.id, 'merging another book never mutates the first bucket')
+assert.equal(profilesAfterFirstBook['book-2'], undefined)
+const sameIdInOtherBook = mergeProfilesForBook(profilesAfterSecondBook, 'book-2', [{ ...otherBookProfile, updatedAt: '2026-12-21T10:00:00.000Z' }])
+assert.equal(savedProfilesForBook(sameIdInOtherBook, 'book-2')[0].updatedAt, '2026-12-21T10:00:00.000Z')
+assert.equal(savedProfilesForBook(sameIdInOtherBook, 'book-1')[0].updatedAt, profile.updatedAt, 'same profile ids in different books never overwrite each other')
+assert.equal(preferredBookId({ books: [{ id: 'book-1' }, { id: 'book-2' }], readingContext: { activeBook: { id: 'book-2', title: '第二册' }, activeBookId: 'book-2' } }), 'book-2', 'opening the page starts from the saved chat book even when it is not listed first')
+assert.equal(preferredBookId({ books: [{ id: 'book-1' }, { id: 'book-2' }], readingContext: { activeBook: { id: 'deleted-book' }, activeBookId: 'deleted-book' } }), 'book-1', 'a stale chat book falls back to the first book')
+assert.equal(preferredBookId({ books: [{ id: 'book-1' }], readingContext: { activeBook: null, activeBookId: null } }), 'book-1', 'without a saved chat book the first book is opened')
+assert.equal(preferredBookId({ books: [], readingContext: {} }), null)
 
 const noticeStorage = new Map()
 context.window.sessionStorage = {
@@ -329,7 +348,13 @@ overrides = profilesState
 hookIndex = 0
 const profilesTree = EpubSearchPage({ t, pickDirectory: async () => null })
 const profilesText = collectText(profilesTree)
-assert.ok(profilesText.includes('这里只列出并搜索本书已保存的人物档案'))
+assert.ok(profilesText.includes('这里只列出并搜索当前所选书籍的已保存人物档案'))
+assert.ok(profilesText.includes('按书名归类'))
+const profileGroup = findAll(profilesTree, (n) => n.props.className === 'epubx-profile-book')[0]
+assert.ok(profileGroup, 'profiles tab shows a book group heading')
+assert.ok(collectText(profileGroup).includes('《测试之书：雾港来信》'), 'heading names the selected book by title')
+assert.ok(collectText(profileGroup).includes('1 位已分析人物'), 'heading shows this book’s profile count')
+assert.equal(profileGroup.props['aria-label'], '《测试之书：雾港来信》的人物档案')
 const profileElements = findAll(profilesTree, (n) => n.type?.name === 'ProfileCard')
 assert.equal(profileElements.length, 1)
 assert.equal(profileElements[0].props.expanded, true)
@@ -348,7 +373,7 @@ const secondProfile = {
   relationships: [],
 }
 const filterBase = profilesState.slice()
-filterBase[14] = [profile, secondProfile]
+filterBase[14] = { 'book-1': [profile, secondProfile] }
 filterBase[19] = '' // profileQuery
 function renderProfileFilter(query) {
   const state = filterBase.slice()
@@ -375,6 +400,45 @@ const none = renderProfileFilter('完全不存在')
 assert.equal(none.cards.length, 0, 'no profile card when nothing matches')
 assert.ok(none.text.includes('没有找到匹配“完全不存在”的已分析人物'))
 assert.equal(findAll(none.tree, (n) => n.props.id === 'epubx-panel-profiles' && n.props.hidden === false).length, 1, 'empty filtered result stays on the profiles tab')
+
+// 4aa. Archives are grouped by book title: cached buckets of other books never
+// leak into the selected book's heading, count, cards, or filter.
+const otherBookSummary = { ...bookSummary, id: 'book-2', title: '另一册：港口旧事', profileCount: 1 }
+const secondBookViewState = profilesState.slice()
+secondBookViewState[0] = { ...base[0], books: [bookSummary, otherBookSummary] }
+secondBookViewState[10] = 'book-2'
+secondBookViewState[11] = null
+secondBookViewState[14] = { 'book-1': [profile], 'book-2': [otherBookProfile] }
+secondBookViewState[19] = ''
+overrides = secondBookViewState
+hookIndex = 0
+const secondBookTree = EpubSearchPage({ t, pickDirectory: async () => null })
+const secondBookText = collectText(secondBookTree)
+const secondBookPanelText = collectText(findAll(secondBookTree, (n) => n.props.id === 'epubx-panel-profiles')[0])
+const secondBookCards = findAll(secondBookTree, (n) => n.type?.name === 'ProfileCard')
+assert.equal(secondBookCards.length, 1, 'only the selected book’s profiles are listed')
+assert.equal(secondBookCards[0].props.profile.name, '另一册的人物')
+assert.ok(!secondBookPanelText.includes('哈利·波特'), 'profiles cached for another book never appear under this book')
+assert.ok(secondBookText.includes('《另一册：港口旧事》'), 'heading follows the selected book')
+const secondBookGroup = findAll(secondBookTree, (n) => n.props.className === 'epubx-profile-book')[0]
+assert.ok(collectText(secondBookGroup).includes('1 位已分析人物'), 'count belongs to the selected book only')
+assert.equal(collectText(findAll(secondBookTree, (n) => n.props.className === 'epubx-tab-count')[0]), '1', 'tab count is scoped to the selected book')
+const secondBookFirstTab = findAll(secondBookTree, (n) => n.props.role === 'tab')[1]
+assert.ok(collectText(secondBookFirstTab).includes('已分析人物'))
+assert.equal(collectText(secondBookFirstTab).endsWith('1'), true)
+const emptySecondBookState = secondBookViewState.slice()
+emptySecondBookState[14] = { 'book-1': [profile], 'book-2': [] }
+overrides = emptySecondBookState
+hookIndex = 0
+const emptySecondBookTree = EpubSearchPage({ t, pickDirectory: async () => null })
+const emptySecondBookText = collectText(emptySecondBookTree)
+const emptySecondBookPanelText = collectText(findAll(emptySecondBookTree, (n) => n.props.id === 'epubx-panel-profiles')[0])
+assert.ok(emptySecondBookText.includes('《另一册：港口旧事》还没有已分析人物'), 'empty state names the selected book')
+assert.ok(emptySecondBookText.includes('不会归到其他书'), 'empty state explains per-book filing')
+assert.ok(!emptySecondBookPanelText.includes('哈利·波特'), 'another book’s saved profiles do not fill this book’s empty state')
+assert.equal(findAll(emptySecondBookTree, (n) => n.type?.name === 'ProfileCard').length, 0)
+const emptySecondBookGroup = findAll(emptySecondBookTree, (n) => n.props.className === 'epubx-profile-book')[0]
+assert.ok(collectText(emptySecondBookGroup).includes('0 位已分析人物'))
 
 // 4b. Background analysis strip while another character is being analyzed:
 // the current hit card keeps its own state and the queue lists running jobs

@@ -17,7 +17,9 @@ function EpubSearchPage({ t, pickDirectory }) {
   const [bookLoading, setBookLoading] = useState(false)
   const [bookError, setBookError] = useState(null)
 
-  const [profiles, setProfiles] = useState([])
+  // Saved profiles are kept per book id. The profiles visible in the page are
+  // always derived from the currently selected book's own bucket.
+  const [profilesByBook, setProfilesByBook] = useState({})
   const [profilesLoading, setProfilesLoading] = useState(false)
   const [profilesError, setProfilesError] = useState(null)
   const [profilesWarnings, setProfilesWarnings] = useState([])
@@ -58,17 +60,13 @@ function EpubSearchPage({ t, pickDirectory }) {
   const locateSeq = useRef(0)
   const workspaceRef = useRef(null)
   const sideDragRef = useRef(null)
-  const selectedBookIdRef = useRef(null)
   const analysisStartRef = useRef(null)
-
-  // Latest selected book for asynchronous job snapshots (poll callbacks live
-  // longer than the render they were created in, so they cannot read state).
-  selectedBookIdRef.current = selectedBookId
 
   /**
    * Fold host job snapshots into the page: keep the job list current and put
-   * any completed profile straight into the saved-profile list for this book.
-   * Jobs for other books never touch the profiles shown here.
+   * every completed profile into the archive bucket of the job's own book.
+   * A job for another book updates only that book's bucket; profiles of
+   * different books are never merged into one list.
    */
   function applyAnalysisJobs(incoming, options = {}) {
     const list = (Array.isArray(incoming) ? incoming : [])
@@ -76,15 +74,24 @@ function EpubSearchPage({ t, pickDirectory }) {
     const reconcile = Boolean(options && options.reconcile)
     if (list.length === 0 && !reconcile) return
     setAnalysisJobs((previous) => (reconcile ? reconcileAnalysisJobs(previous, list) : mergeAnalysisJobs(previous, list)))
-    const currentBookId = selectedBookIdRef.current
-    const finished = list
-      .filter((job) => job.bookId === currentBookId && job.status === 'done' && job.profile)
-      .map((job) => job.profile)
-    if (finished.length > 0) {
+    const finishedByBook = new Map()
+    for (const job of list) {
+      if (!job || job.status !== 'done' || !job.profile || typeof job.bookId !== 'string' || !job.bookId) continue
+      const group = finishedByBook.get(job.bookId) || []
+      group.push(job.profile)
+      finishedByBook.set(job.bookId, group)
+    }
+    if (finishedByBook.size > 0) {
       // Concurrent analyses can finish out of start order (e.g. two aliases
-      // of a not-yet-saved character); keep the newest updatedAt, not merely
-      // the last snapshot in the list.
-      setProfiles((previous) => mergeSavedProfiles(previous, finished))
+      // of a not-yet-saved character); mergeSavedProfiles keeps the newest
+      // updatedAt per character inside each book's own bucket.
+      setProfilesByBook((previous) => {
+        let next = previous
+        for (const [bookId, finished] of finishedByBook) {
+          next = mergeProfilesForBook(next, bookId, finished)
+        }
+        return next
+      })
     }
   }
 
@@ -122,7 +129,7 @@ function EpubSearchPage({ t, pickDirectory }) {
     setBookDetail(null)
     setBookLoading(false)
     setBookError(null)
-    setProfiles([])
+    setProfilesByBook({})
     setProfilesLoading(false)
     setProfilesError(null)
     setProfilesWarnings([])
@@ -155,7 +162,8 @@ function EpubSearchPage({ t, pickDirectory }) {
     setBookDetail(null)
     setBookError(null)
     setBookLoading(true)
-    setProfiles([])
+    // Keep other books' cached buckets: they are never displayed under this
+    // book, and switching back can show its own archive immediately.
     setProfilesError(null)
     setProfilesWarnings([])
     setProfilesLoading(true)
@@ -190,7 +198,7 @@ function EpubSearchPage({ t, pickDirectory }) {
 
     apiPost('profiles', { bookId }).then((payload) => {
       if (bookToken !== bookSeq.current) return
-      setProfiles((previous) => mergeSavedProfiles(previous, Array.isArray(payload.profiles) ? payload.profiles : []))
+      setProfilesByBook((previous) => mergeProfilesForBook(previous, bookId, Array.isArray(payload.profiles) ? payload.profiles : []))
       setProfilesWarnings(Array.isArray(payload.warnings) ? payload.warnings : [])
       setProfilesLoading(false)
     }).catch((error) => {
@@ -218,7 +226,7 @@ function EpubSearchPage({ t, pickDirectory }) {
     try {
       const payload = await apiPost('profiles', { bookId })
       if (token !== bookSeq.current) return
-      setProfiles((previous) => mergeSavedProfiles(previous, Array.isArray(payload.profiles) ? payload.profiles : []))
+      setProfilesByBook((previous) => mergeProfilesForBook(previous, bookId, Array.isArray(payload.profiles) ? payload.profiles : []))
       setProfilesWarnings(Array.isArray(payload.warnings) ? payload.warnings : [])
     } catch (error) {
       if (token !== bookSeq.current || (error && error.name === 'AbortError')) return
@@ -245,7 +253,7 @@ function EpubSearchPage({ t, pickDirectory }) {
       setBootError(null)
       setNotice({ kind: 'success', text: t('setup.saved') })
       if (next.configured && next.rootExists) {
-        const preferred = next.books.find((book) => book.id === selectedBookId) || next.books[0]
+        const preferred = next.books.find((book) => book.id === selectedBookId) || preferredBookId(next)
         if (preferred) selectBook(preferred.id)
         else resetBookView()
       } else {
@@ -676,7 +684,11 @@ function EpubSearchPage({ t, pickDirectory }) {
       setRootDraft(next.libraryRoot || next.suggestedRoot || '')
       setBootLoading(false)
       if (next.configured && next.rootExists && next.books.length > 0) {
-        selectBook(next.books[0].id)
+        // Open on the saved current chat book so this page starts in the same
+        // book the reader is focused on; fall back to the first book only when
+        // no usable chat book has been saved yet.
+        const preferred = preferredBookId(next)
+        if (preferred) selectBook(preferred)
       }
     }).catch((error) => {
       if (!alive || token !== bootSeq.current || (error && error.name === 'AbortError')) return
@@ -737,14 +749,16 @@ function EpubSearchPage({ t, pickDirectory }) {
     } catch { /* Private mode or storage quota must not break the page. */ }
   }, [sideWidth])
 
-  // If a fresh library state has books but no valid selection, open the first.
+  // If a fresh library state has books but no valid selection, open the saved
+  // current chat book first (or the first listed book when none is saved).
   useEffect(() => {
     if (pageIntent) return
     if (!state || !state.configured || !state.rootExists) return
     if (state.books.length === 0) return
     if (selectedBookId && state.books.some((book) => book.id === selectedBookId)) return
     if (bookLoading) return
-    selectBook(state.books[0].id)
+    const preferred = preferredBookId(state)
+    if (preferred) selectBook(preferred)
   }, [state, selectedBookId, bookLoading, pageIntent])
 
   // Turn a chat card's intent into a selected book, tab, query and first hit.
@@ -799,6 +813,9 @@ function EpubSearchPage({ t, pickDirectory }) {
   }, [highlight, reader, readerLoading, readerError])
 
   const books = state ? state.books : []
+  // Only this book's archive bucket is visible; no other book's profiles can
+  // leak into the tab count, filter, heading, analysis matching or profile list.
+  const profiles = savedProfilesForBook(profilesByBook, selectedBookId)
   const selectedBook = bookDetail
     ? bookDetail.book
     : (books.find((book) => book.id === selectedBookId) || null)
@@ -1125,10 +1142,25 @@ function EpubSearchPage({ t, pickDirectory }) {
 
   function renderProfilesPanel() {
     const parts = []
+    const profileBookTitle = selectedBook && typeof selectedBook.title === 'string' ? selectedBook.title : ''
     const hasProfileFilter = normalizeKey(profileQuery).length > 0
     const visibleProfiles = hasProfileFilter
       ? profiles.filter((profile) => profileMatchesArchive(profile, profileQuery))
       : profiles
+    // The archive is grouped by book title: this heading names the one book
+    // whose profiles are listed, filtered and counted below.
+    if (profileBookTitle) {
+      parts.push(h('section', {
+        key: 'book-group', className: 'epubx-profile-book',
+        'aria-label': t('profiles.bookGroupAria', { title: profileBookTitle }),
+      },
+        h('span', { className: 'epubx-profile-book-icon', 'aria-hidden': true }, h(Icon, { name: 'book', size: 16 })),
+        h('div', { className: 'epubx-profile-book-main' },
+          h('div', { className: 'epubx-profile-book-head' },
+            h('span', { className: 'epubx-profile-book-label' }, t('profiles.bookGroupLabel')),
+            h('span', { className: 'epubx-profile-book-count' }, t('profiles.bookCount', { count: profiles.length }))),
+          h('h2', { className: 'epubx-profile-book-title', title: profileBookTitle }, '《' + profileBookTitle + '》'))))
+    }
     parts.push(h('p', { key: 'desc', className: 'epubx-search-summary' }, t('profiles.description')))
     parts.push(h('form', { key: 'form', className: 'epubx-search-form', role: 'search', onSubmit: handleProfileSubmit },
       h('div', { className: 'epubx-search-box' },
@@ -1158,7 +1190,10 @@ function EpubSearchPage({ t, pickDirectory }) {
       parts.push(h('p', { key: 'warnings', className: 'epubx-note' }, t('profiles.warnings', { count: profilesWarnings.length })))
     }
     if (!profilesLoading && !profilesError && profiles.length === 0) {
-      parts.push(renderPlaceholder('people', t('profiles.emptyTitle'), t('profiles.emptyDesc'), 'profiles-empty'))
+      parts.push(renderPlaceholder('people',
+        profileBookTitle ? t('profiles.emptyTitleForBook', { title: profileBookTitle }) : t('profiles.emptyTitle'),
+        profileBookTitle ? t('profiles.emptyDescForBook', { title: profileBookTitle }) : t('profiles.emptyDesc'),
+        'profiles-empty'))
     }
     if (profiles.length > 0 && hasProfileFilter) {
       if (visibleProfiles.length > 0) {

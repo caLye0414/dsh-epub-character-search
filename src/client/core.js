@@ -356,6 +356,31 @@ function mergeSavedProfiles(previous, incoming) {
   return [...byId.values()].sort((a, b) => String(a.name).localeCompare(String(b.name), 'zh-Hans-CN'))
 }
 
+/**
+ * Saved profiles are grouped by book id. A response or a finished background
+ * job only ever merges into the bucket of the book it belongs to, so profiles
+ * from different books can never be mixed into one list by a late response
+ * or by switching books while a request is still in flight.
+ */
+function mergeProfilesForBook(profilesByBook, bookId, incoming) {
+  const current = profilesByBook && typeof profilesByBook === 'object' && !Array.isArray(profilesByBook)
+    ? profilesByBook
+    : {}
+  if (typeof bookId !== 'string' || !bookId) return current
+  const previous = Array.isArray(current[bookId]) ? current[bookId] : []
+  const merged = mergeSavedProfiles(previous, incoming)
+  if (merged.length === previous.length && merged.every((profile, index) => profile === previous[index])) return current
+  return { ...current, [bookId]: merged }
+}
+
+/** Profiles visible for one book only; another book's bucket is never returned. */
+function savedProfilesForBook(profilesByBook, bookId) {
+  if (typeof bookId !== 'string' || !bookId) return []
+  if (!profilesByBook || typeof profilesByBook !== 'object' || Array.isArray(profilesByBook)) return []
+  const list = profilesByBook[bookId]
+  return Array.isArray(list) ? list : []
+}
+
 const ANALYSIS_DISMISSED_STORAGE_KEY = 'epubx.analysisDismissed.v1'
 
 function normalizeDismissedAnalysisJobs(value) {
@@ -484,6 +509,20 @@ function normalizeState(payload) {
     warnings: Array.isArray(payload.warnings) ? payload.warnings : [],
     readingContext: normalizeReadingContext(payload.readingContext),
   }
+}
+
+/**
+ * The book whose profiles should be opened first: the saved current chat book
+ * when it is still in the library, otherwise the first listed book. Merely
+ * opening the plugin page never changes the saved chat book.
+ */
+function preferredBookId(state) {
+  if (!state || !Array.isArray(state.books) || state.books.length === 0) return null
+  const reading = normalizeReadingContext(state.readingContext)
+  const activeId = reading.activeBookId
+  if (activeId && state.books.some((book) => book && book.id === activeId)) return activeId
+  const first = state.books[0]
+  return first && typeof first.id === 'string' ? first.id : null
 }
 
 function analysisSuccessText(t, profile) {
