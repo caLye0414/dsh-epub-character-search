@@ -2,6 +2,28 @@
 
 本文件记录插件的公开版本。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.5.0-1] - 2026-12-31
+
+配套「世界之声」`0.1.0-1` 预览版：在其会话里开启 **“查书原文”** 后，本插件的原文定位与上下文阅读可直接查当前世界对应的共享书库书籍，而不改写聊天当前书或全局阅读进度。
+
+### 新增
+
+- **世界之声会话书绑定**：新增 `lib/host/session-binding.js`，按工具执行上下文的会话 ID 读取 `$DSH_HOME/epub-world/session-bindings.json`（由世界之声维护、本插件只读）。绑定生效时 `epub_lookup`、`epub_read_context` 默认且只能查绑定书：传同一本书 ID 合法，传另一本书报 `SESSION_BOOK_LOCKED`，绑定书已不在书库报 `SESSION_BOOK_MISSING`；返回值带 `sessionBinding`，卡片与模型文本写明“本次使用本会话‘查书原文’绑定的书《…》；聊天当前书籍没有改变”。
+- **绑定会话的保护与权限**：绑定会话读取绑定书自己的已保存进度（`progressByBook`，不要求它是聊天当前书）；该书从未保存过进度时在结果里明确提示“本次不限制检索范围”。是否允许后文由世界之声的“允许查看后文（可能剧透）”开关决定：关闭时工具调用携带 `allowAhead: true` 也不会越过进度；开启时无需额外参数即自动解除限制（`progressBypassed: true`、`progressAheadAllowedBy: "session"`）。`nextCursor` 续读沿用同一绑定与许可。绑定会话中 `epub_reading_context` 的 `get` 返回 `sessionBinding`，`set_book` / `set_progress` / `clear_progress` 报 `SESSION_READING_LOCKED`，不修改全局阅读记忆。
+- **能力握手标记**：插件加载时发布 `$DSH_HOME/epub-character-search/capabilities.json`（插件名、版本 `1.5.0-1`、宿主进程 `pid`、本次加载实例 `instanceId`、实际绑定文件路径 `sessionBindingsFile`、`features.sessionBookBinding` 与 `features.perBookProgress`）；卸载/停用时按 `version + pid + instanceId` 核对后撤销，旧实例的延迟清理不会误删新实例标记。世界之声只在标记存在、版本具备功能（主/次/修订号 ≥ `1.5.0`）、`pid` 与当前进程一致、两项 features 齐全且绑定文件路径一致时显示并允许“查书原文”开关。
+- **宿主存活校验**：采纳 `session-bindings.json` 前必须先读到同目录 `owner.json`，且其 `plugin: "dsh-epub-world"`、`pid` 等于当前宿主进程、`instanceId` 非空；世界之声停用/卸载、进程变化或旧残留时绑定自动失效，会话退回普通当前书规则。绑定路径可用插件配置 `sessionBindingsFile` 覆盖，以配合世界之声自定义 `dataDir`（默认布局无需配置）。
+
+### 变更
+
+- **显式指定其他书也遵守该书自己的进度**：此前只有聊天当前书受进度限制；现在 `book` 指向另一本书时按其 `progressByBook` 中的已保存进度限制，未保存过进度则不限制、并注明进度未保存。`epub_reading_context` 仍只修改聊天当前书，不切换书籍。
+- **工具描述与 `/epub` 技能文案**：说明绑定会话的固定书、进度来源、禁用的阅读记忆操作以及后文许可由会话开关决定；普通聊天规则不变。
+- 版本号由 `1.4.3-2` 升至 GitHub 预览版 `1.5.0-1`（Pre-release；npm 上的 `latest` 仍为 `1.4.3-2`，本预览版不发布到 npm）；`engines.dsh` 保持 `*`，无新依赖，数据文件 `reading-context.json`、`book-groups.json`、书库目录布局均不变。
+
+### 验证
+
+- 新增 `tests/session-binding-smoke.mjs`：绑定书解析、同书/异书/缺书错误、按绑定书自己的进度限制与未保存进度提示、会话开关控制的 `allowAhead`（工具内 `allowAhead: true` 不能越过）、续读游标、`epub_reading_context` 绑定会话只读；并校验能力标记的版本、`pid`、`instanceId`、`sessionBindingsFile`、`features`、`unpublishCapabilities()` 撤销条件、文件删除、同进程重载的旧实例清理竞态，以及 `owner.json` 缺失/错进程/异物/空实例时绑定失效。
+- 原有 18 个测试文件全部回归，共 **19/19** 通过；`scripts/validate.mjs` 通过。跨插件真实宿主测试见 `dsh-epub-world/tests/world-integration.mjs`（世界之声宿主 + 本插件真实 Library/工具，5 组全部通过）。
+
 ## [1.4.3-2] - 2026-12-30
 
 ### 修复

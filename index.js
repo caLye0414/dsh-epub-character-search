@@ -11,6 +11,7 @@ import path from 'node:path'
 import { registerAgentIntegration } from './lib/host/agent.js'
 import { createAnalysisJobManager } from './lib/host/analysis-jobs.js'
 import { createLibrary, resolveDshHome } from './lib/host/library.js'
+import { CHARACTER_SEARCH_VERSION } from './lib/host/session-binding.js'
 import { AppError } from './lib/host/util.js'
 
 export const inject = ['webServer', 'tools', 'skills']
@@ -252,7 +253,25 @@ export function apply(ctx, config = {}) {
   const dataDir = typeof config?.dataDir === 'string' && config.dataDir.trim()
     ? path.resolve(config.dataDir)
     : path.join(resolveDshHome(), 'epub-character-search')
-  const library = createLibrary({ dataDir })
+  const sessionBindingsFile = typeof config?.sessionBindingsFile === 'string' && config.sessionBindingsFile.trim()
+    ? path.resolve(config.sessionBindingsFile)
+    : undefined
+  const library = createLibrary({
+    dataDir,
+    ...(sessionBindingsFile ? { sessionBindingsFile } : {}),
+    pluginVersion: CHARACTER_SEARCH_VERSION,
+  })
+  // The marker is additive and safe to refresh on every load. Failure to write
+  // it only means 世界之声 keeps its 查书原文 switch disabled.
+  Promise.resolve()
+    .then(() => library.publishCapabilities())
+    .catch((error) => {
+      try {
+        ctx.logger?.warn?.('[epub-character-search] failed to publish capabilities', error)
+      } catch {
+        // Capability discovery is optional; never break the plugin entry.
+      }
+    })
   const getLlm = () => ctx.get('llm')
   const getDefaultModel = () => ctx.get('agentDefaultModel')
   const analysisJobs = createAnalysisJobManager({ library, getLlm, getDefaultModel, logger: ctx.logger })
@@ -271,6 +290,12 @@ export function apply(ctx, config = {}) {
           if (typeof disposeRoute === 'function') disposeRoute()
         } finally {
           analysisJobs.dispose()
+          // The capability marker only means "available right now". Drop ours
+          // on unload so a disabled or downgraded plugin is never advertised
+          // to 世界之声 by a leftover file.
+          Promise.resolve()
+            .then(() => library.unpublishCapabilities())
+            .catch(() => {})
         }
       }
     },

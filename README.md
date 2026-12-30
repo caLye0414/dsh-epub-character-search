@@ -10,7 +10,7 @@
 - `epub_read_context`：按字数预算读取连续原文，可用游标续读；
 - `epub_reading_context`：查看或设置当前聊天书、阅读进度与越界授权；
 
-另提供 `/epub` 技能引导聊天模型按“先定位、再读原文、最后作答”的顺序使用书库。
+另提供 `/epub` 技能引导聊天模型按“先定位、再读原文、最后作答”的顺序使用书库。自预览版 `1.5.0-1` 起，在「世界之声」中开启“查书原文”的会话会被绑定到该世界对应的共享书库书籍，只读不切换聊天当前书与阅读进度，详见下文“被「世界之声」会话绑定”。
 
 ## 功能
 
@@ -24,28 +24,28 @@
 - **后台分析任务**：由 DSH Host 持有，切人物、切书、切标签页、去聊天或刷新页面都不会中断；同人物去重、不同人物可并发，完成后自动合并档案并显示可查看/可关闭的提示。
 - **章节感知**：区分目录单元号与印刷章节号，支持重号候选、人类章节提示、目录范围回查，不会在多候选时擅自选择。
 - **有预算的上下文阅读**：`epub_read_context` 支持锚点窗口、前后邻章、按字数预算读取以及不重叠的 `nextCursor` 续读。
-- **聊天阅读记忆**：保存当前聊天书与每本书的目录单元进度；本地检索、关键词候选与上下文读取不越过进度，已保存人物档案不受进度限制；仅在用户明确要求时用 `allowAhead: true` 查看后文。
+- **聊天阅读记忆**：保存当前聊天书与每本书的目录单元进度；本地检索、关键词候选与上下文读取不越过进度，已保存人物档案不受进度限制；仅在用户明确要求时用 `allowAhead: true` 查看后文。显式指定另一本书时也按**那本书自己的**已保存进度限制（不再无视进度）。被「世界之声」会话绑定时，默认书、进度与后文许可都由绑定决定，而不修改全局阅读记忆。
 
 ## 当前版本
 
 | 项目 | 值 |
 | --- | --- |
-| 版本 | `1.4.3-2` |
-| npm 包名 | `@calye0414/dsh-epub-character-search`（npm `latest` 为 `1.4.3-2`） |
+| 版本 | `1.5.0-1`（GitHub 预览版 / Pre-release） |
+| npm 包名 | `@calye0414/dsh-epub-character-search`（npm `latest` 仍为 `1.4.3-2`；本预览版只发布 GitHub，不发布到 npm） |
 | DSH 兼容范围 | `*`（不限制 DSH 版本） |
 | 发布校验参考版本 | DSH `0.4.0-rc.2` |
-| 安装包 | [`dsh-epub-character-search-v1.4.3-2.zip`](https://github.com/caLye0414/dsh-epub-character-search/releases/tag/v1.4.3-2) |
+| 安装包 | [`dsh-epub-character-search-v1.5.0-1.zip`](https://github.com/caLye0414/dsh-epub-character-search/releases/tag/v1.5.0-1) |
 | 许可证 | MIT |
 
-`v1.4.1` 是本仓库的**首个公开版本**；`v1.4.2` 修复了已分析人物跨书混显，改为按书籍单独归类；`v1.4.3` 新增只影响页面展示的书籍分类文件夹，书库目录保持原样；`v1.4.3-1` 补齐明确的「放入此分类」「移回未分组」按钮；`v1.4.3-2` 将 `engines.dsh` 放宽为 `*`，去除人为写死的 DSH 版本上限（在 DSH 0.4.0-rc.2 上不再被客户端版本校验拒绝），无功能改动，并同时发布到 npm（`latest`）与 GitHub Releases。完整变更说明见 [CHANGELOG.md](CHANGELOG.md)。
+`v1.4.1` 是本仓库的**首个公开版本**；`v1.4.2` 修复了已分析人物跨书混显，改为按书籍单独归类；`v1.4.3` 新增只影响页面展示的书籍分类文件夹，书库目录保持原样；`v1.4.3-1` 补齐明确的「放入此分类」「移回未分组」按钮；`v1.4.3-2` 将 `engines.dsh` 放宽为 `*`，去除人为写死的 DSH 版本上限（在 DSH 0.4.0-rc.2 上不再被客户端版本校验拒绝），无功能改动，并同时发布到 npm（`latest`）与 GitHub Releases；`v1.5.0-1` 是新增「世界之声」会话书绑定与能力握手的 GitHub 预览版（Pre-release，不发布到 npm），显式指定另一本书时也按该书自己的进度限制。完整变更说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 安装
 
 DSH 插件是一个 bundle 目录，不是 `.app` 或 `.dmg` 应用；它不会在系统里安装后台服务。可以从 npm 直接安装，也可以从 GitHub Releases 下载后安装。
 
-### 从 npm 安装
+### 从 npm 安装（当前稳定版 `1.4.3-2`）
 
-打开 DSH 的 **Plugins（插件）** 页面，点击 **Add plugin（添加插件）**，在包名输入框填写：
+npm 上的 `latest` 仍是不含“查书原文”会话书绑定的 `1.4.3-2`；本预览版 `1.5.0-1` 没有发布到 npm，请直接使用下一节的 GitHub Releases 安装包。如需安装 npm 上的稳定版，打开 DSH 的 **Plugins（插件）** 页面，点击 **Add plugin（添加插件）**，在包名输入框填写：
 
 ```text
 @calye0414/dsh-epub-character-search@1.4.3-2
@@ -55,10 +55,10 @@ DSH 会从 npm 下载并安装这个 bundle。省略 `@1.4.3-2` 时安装 `lates
 
 ### 从 GitHub Releases 下载
 
-在 [Releases](https://github.com/caLye0414/dsh-epub-character-search/releases) 页面打开 `v1.4.3-2`，下载该版本的全部附件。也可以使用 GitHub CLI：
+在 [Releases](https://github.com/caLye0414/dsh-epub-character-search/releases) 页面打开 `v1.5.0-1`，下载该版本的全部附件。也可以使用 GitHub CLI：
 
 ```bash
-gh release download v1.4.3-2 \
+gh release download v1.5.0-1 \
   --repo caLye0414/dsh-epub-character-search \
   --dir dsh-epub-character-search-release
 
@@ -69,7 +69,7 @@ shasum -a 256 -c SHA256SUMS.txt
 # Linux
 sha256sum -c SHA256SUMS.txt
 
-unzip dsh-epub-character-search-v1.4.3-2.zip
+unzip dsh-epub-character-search-v1.5.0-1.zip
 ```
 
 每个 Release 还包含 `README.md`、`CHANGELOG.md`、`LICENSE`、`RELEASE_NOTES.md`、`release-manifest.json` 与 `SHA256SUMS.txt`。
@@ -123,7 +123,7 @@ unzip dsh-epub-character-search-v1.4.3-2.zip
 - **范围回查**：`chapterRange: { from, to }` 是按**目录单元号**的闭区间（来自工具结果），可用来回查锚点前面的若干单元或后面的若干单元；不要传印刷章节号。
 - **只给预览**：每条命中只带命中原词周围的小段上下文（`context` 默认 180，范围 0–600，前后各最多 600 字；`limit` 1–20）。`limit: 20` 是 20 个零散命中，不是 20 章连续正文。定位后要用 `epub_read_context` 读原文。
 - 结果和聊天卡片带 `chapterLabel`、目录单元号、章内/全书位置，旧的可跳转的 `query` 模式仍在，“在插件中打开并定位”按钮会把用户带到原文定位页的相应位置。
-- `book` 通常省略，默认用已保存的聊天当前书；只有明确要查另一本书时才传，本次有效且**不会切换当前书**。
+- `book` 通常省略，默认用已保存的聊天当前书；只有明确要查另一本书时才传，本次有效且**不会切换当前书**。显式指定的另一本书若有自己的已保存进度，本次同样按它的进度限制；未保存过进度则视为不限。被「世界之声」会话绑定后规则不同，见下文。
 
 #### `epub_read_context`：再读连续原文
 
@@ -154,9 +154,17 @@ unzip dsh-epub-character-search-v1.4.3-2.zip
 
 - 阅读进度保存在 `$DSH_HOME/epub-character-search/reading-context.json`，结构为 `{ schema: 1, activeBookId, progressByBook: { <书ID>: <目录单元号> } }`。`progressChapterLabel` 是只读派生显示字段。
 - 进度限制聊天里的**原文检索和上下文读取**：命中、计数、预览、关键词候选、`epub_read_context` 的返回都不会越过保存的目录单元上界；扩展到邻章时在上界截断并在结果/卡片里标 `clippedByProgress`。当前范围内没查到就如实说明，不暗示后文。
-- **`allowAhead: true`**：仅当用户在对话里明确要求查看/分析进度之后的内容（如“后面的几章也看”“可以剧透”）时，模型才可在对应的 `epub_lookup` 或 `epub_read_context` 调用中传它。返回值会带 `progressBypassed: true`，文本/卡片会说明已越过原进度。`nextCursor` 续读不会继承授权，必须由调用方再次明确传入。插件页面里的手动检索、原文定位和人物 AI 分析不受聊天进度限制。
+- **`allowAhead: true`**：仅当用户在对话里明确要求查看/分析进度之后的内容（如“后面的几章也看”“可以剧透”）时，模型才可在对应的 `epub_lookup` 或 `epub_read_context` 调用中传它。返回值会带 `progressBypassed: true`，文本/卡片会说明已越过原进度。`nextCursor` 续读不会继承授权，必须由调用方再次明确传入。插件页面里的手动检索、原文定位和人物 AI 分析不受聊天进度限制。被「世界之声」绑定时，后文许可改由世界里的“允许查看后文（可能剧透）”开关决定，见下一小节。
 - 已保存人物档案（姓名、别名、身份、外貌、衣着、性格、关系）**永远不受进度限制**。`epub_lookup` 的 `savedProfiles` 可独立返回匹配档案，`savedProfilesTotal` 是总数；档案可辅助理解，但情节结论要回到允许范围内的原文。
 - `epub_reading_context` 的 `chapter`（`set_progress`）：**字符串**按人类章节提示解析，**整数**才是目录单元号。工具若报 `CHAPTER_AMBIGUOUS`，会带候选列表，应先问用户或先用关键词确认候选，再用具体的标题/目录单元号设置。`get` / `set_book` / `clear_progress` 与旧版兼容；返回的 `readingContext` 含 `progressChapter` 与 `progressChapterLabel`。
+
+#### 被「世界之声」会话绑定
+
+- 在「世界之声」的某个会话里打开输入区的 **“查书原文”** 开关后，世界之声宿主会把 `sessionId → { worldId, bookId, allowAhead }` 写入它拥有的 `$DSH_HOME/epub-world/session-bindings.json`，并在同目录写入宿主存活标记 `owner.json`（`{ schema:1, plugin:"dsh-epub-world", pid, instanceId, updatedAt }`）；取消选择世界、关闭开关或离开世界时自动清除绑定。本插件只读取这两份文件，从不写它们，也从不因绑定改动 `reading-context.json`、聊天当前书或全局阅读进度。只有 `owner.json` 的 `plugin` 为 `dsh-epub-world`、`pid` 等于当前宿主进程且 `instanceId` 非空时，本插件才采纳 `session-bindings.json`；世界之声停用/卸载、进程变化的旧残留或 `owner.json` 缺失/损坏时，会话自动退回普通“当前书”规则，旧绑定不会继续钉住会话。默认布局下绑定路径为 `$DSH_HOME/epub-world/session-bindings.json`；如世界之声用 `dataDir` 改了数据目录，请通过本插件配置项 `sessionBindingsFile` 指向同一个 `session-bindings.json`（或直接配置在 `config` 中）。若路径不一致，世界之声会在能力握手中报告 `binding_path_mismatch` 并禁用开关。
+- 绑定生效时，`epub_lookup`、`epub_read_context` 和 `epub_reading_context` 按工具执行上下文的会话 ID 识别世界会话：默认书与唯一可查的书都是绑定书；传同一本书 ID 合法，传另一本书报 `SESSION_BOOK_LOCKED`，书已不在书库报 `SESSION_BOOK_MISSING`。`epub_reading_context` 的 `get` 会返回 `sessionBinding`；`set_book`、`set_progress`、`clear_progress` 报 `SESSION_READING_LOCKED`，请在普通聊天或插件页调整全局阅读记忆。普通聊天完全不受影响。
+- 绑定会话使用**绑定书自己的**已保存阅读进度（来自 `progressByBook`，不要求它是聊天当前书）；这本书从未保存过进度时，工具不限制检索范围，并在返回值中标明“尚未保存阅读进度，本次不限制范围”。已保存人物档案始终不受进度限制。
+- 是否允许查看后文由「世界之声」的 **“允许查看后文（可能剧透）”** 选项决定：关闭时即使工具调用里带了 `allowAhead: true` 也不会越过进度；开启时工具自动解除进度限制（`progressBypassed: true`、`progressAheadAllowedBy: "session"`），无需模型另传参数。`nextCursor` 续读仍受同一绑定约束。关闭“查书原文”后绑定立即失效。
+- 本插件加载时会在 `$DSH_HOME/epub-character-search/capabilities.json` 发布能力标记，卸载/停用时撤销；内容含插件版本、宿主 `pid`、本次加载实例的 `instanceId`、`sessionBindingsFile`（实际读取的绑定文件绝对路径）以及 `features.sessionBookBinding` / `features.perBookProgress`。撤销时会核对 `version`、`pid` 与 `instanceId`，同进程同版本重载时旧实例的清理不会误删新实例发布的标记。世界之声只在标记存在、进程一致、两项 features 都为 `true`、版本主/次/修订号 ≥ `1.5.0`（`1.5.0-1` 预览版满足）且标记里的 `sessionBindingsFile` 与世界之声实际写入路径一致时显示并允许开启开关，因此旧版、已停用或配置错位的本插件不会被误判为支持绑定。
 
 #### `/epub` 工作流
 
@@ -180,7 +188,7 @@ unzip dsh-epub-character-search-v1.4.3-2.zip
 - 书库文件夹内不保存书库根目录的绝对路径；整夹移动后重新设置根目录即可继续使用。
 - `index/search-index.json` 完全由章节文本派生，删除或点击“重建索引”即可从 `chapters/` 恢复；索引缺失或损坏时检索会明确提示。
 - 章节的人类标签（`chapterLabel`、`printedNumber`、`printedLabel`）与排序都是每次读取清单时从 `title` 派生，不另存状态；修改标题后重建索引即可刷新。
-- 插件设置 `$DSH_HOME/epub-character-search/settings.json`、阅读记忆 `$DSH_HOME/epub-character-search/reading-context.json` 与展示分类 `$DSH_HOME/epub-character-search/book-groups.json` 独立于书库文件夹。`book-groups.json` 只记录每个书库根目录各自的分类名、书籍归属和列表/分类视图偏好，不是书库里的磁盘目录；切换书库不会把分类带到另一个书库，也不会丢掉原书库的归属。放入、移回、重命名或删除分类都不会移动或改写任何书库文件夹、EPUB、章节、索引、人物档案、聊天当前书或阅读进度。插件卸载/停用不会删除书库、索引、档案或阅读记忆。
+- 插件设置 `$DSH_HOME/epub-character-search/settings.json`、阅读记忆 `$DSH_HOME/epub-character-search/reading-context.json`、展示分类 `$DSH_HOME/epub-character-search/book-groups.json` 与能力握手标记 `$DSH_HOME/epub-character-search/capabilities.json` 独立于书库文件夹。能力握手标记是易失的运行状态，插件卸载或退出时撤销，不是用户数据；`sessionBindingsFile` / `dataDir` 可通过插件配置覆盖。`book-groups.json` 只记录每个书库根目录各自的分类名、书籍归属和列表/分类视图偏好，不是书库里的磁盘目录；切换书库不会把分类带到另一个书库，也不会丢掉原书库的归属。放入、移回、重命名或删除分类都不会移动或改写任何书库文件夹、EPUB、章节、索引、人物档案、聊天当前书或阅读进度。「世界之声」的会话绑定 `$DSH_HOME/epub-world/session-bindings.json` 与同目录 `owner.json` 由世界之声维护，本插件只读；自定义世界 `dataDir` 时需同步本插件 `sessionBindingsFile`。插件卸载/停用不会删除书库、索引、档案或阅读记忆。
 
 ## 实现概览
 
@@ -192,8 +200,9 @@ unzip dsh-epub-character-search-v1.4.3-2.zip
 - `lib/host/context-window.js`：按字数预算的锚点/线性计划、邻章扩展与带校验的 `nextCursor` 编解码。
 - `lib/host/analysis.js`、`analysis-jobs.js`：AI 档案的原文证据选择、提示词、引文核对，以及 Host 持有的后台任务表（去重、并发、状态查询与卸载清理）。
 - `lib/host/agent.js`：三个聊天工具的参数校验、返回结构、卡片展示元数据与 `/epub` 技能注册。
+- `lib/host/session-binding.js`：读取「世界之声」的会话绑定与宿主存活标记 `owner.json`、校验能力握手字段，以及 `capabilities.json` 的发布/撤销（含 `instanceId` 与 `sessionBindingsFile`）。
 - `src/client/*` + `client.js`：页面源码与构建出的浏览器入口（`window.__ModuleLoader__.load`，ID 为 `@calye0414/dsh-epub-character-search`）。`client.js` 由 `python3 scripts/build-client.py` 从 `src/client/` 拼装，请勿只手改构建产物。
-- `tests/*.mjs`：18 个无第三方依赖的自动化测试文件，使用合成 EPUB 测试夹具、临时目录与假模型适配器，不访问真实书库或外部模型。
+- `tests/*.mjs`：19 个无第三方依赖的自动化测试文件，使用合成 EPUB 测试夹具、临时目录与假模型适配器，不访问真实书库或外部模型。
 
 ## 开发与验证
 
@@ -203,7 +212,7 @@ unzip dsh-epub-character-search-v1.4.3-2.zip
 # 1. 修改 src/client/ 后重建浏览器入口
 python3 scripts/build-client.py
 
-# 2. 运行全部功能测试（18 个测试文件，临时目录内隔离运行）
+# 2. 运行全部功能测试（19 个测试文件，临时目录内隔离运行）
 node scripts/test-functional.mjs
 
 # 3. 校验清单、文档、元数据、图标、入口语法/导入与运行文件清单
@@ -235,7 +244,7 @@ node scripts/build-release.mjs --out dist/local-check
 
 - **本地数据**：书库、原文、索引、人物档案、设置和阅读进度都写入你指定的本机目录或 `$DSH_HOME/epub-character-search/`，不上传到插件作者的服务器，也不收集遥测。书库与档案不会因卸载插件而被删除；如需彻底清除，请在卸载后自行删除对应目录。
 - **模型调用边界**：本地检索、原文定位、章节解析、关键词候选与上下文读取本身不调用模型。只有你点击“AI 分析”时，插件才通过 DSH 的模型服务使用当前默认模型与凭据，并把为分析选出的原文证据发送给该模型服务；请同时遵守你所用模型服务商的数据处理条款。插件不读取、不保存 API Key。
-- **聊天工具**：三个工具都读取本地书库数据；`epub_reading_context` 的 `set_book` / `set_progress` / `clear_progress` 会写入本地阅读记忆。它们不访问外网，也不自行调用模型。
+- **聊天工具**：三个工具都读取本地书库数据，并在有「世界之声」会话绑定时只读该会话绑定；`epub_reading_context` 的 `set_book` / `set_progress` / `clear_progress` 在普通会话会写入本地阅读记忆，在世界绑定会话会被拒绝。它们不访问外网，也不自行调用模型。
 - **页面接口**：仅注册在 DSH 现有 Web 服务内，检查 owner 身份、POST 方法与插件请求标识；没有独立监听端口。
 - **公开仓库卫生**：仓库不包含凭据、个人书库、本机绝对路径或真实书籍原文；测试夹具为合成 EPUB。请勿在 Issue、PR 或提交中附带个人 EPUB、访问令牌、API Key 或未授权素材。
 

@@ -50,9 +50,21 @@ jobs:
             echo "Release $GITHUB_REF_NAME already exists. Bump to a new version instead of overwriting it." >&2
             exit 1
           fi
-          gh release create "$GITHUB_REF_NAME" dist/release/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --verify-tag \
-            --latest \
-            --title "$(cat dist/release-title.txt)" \
-            --notes-file dist/release/RELEASE_NOTES.md
+          # Tags with a SemVer pre-release suffix (for example v1.5.0-1) are
+          # published as GitHub pre-releases and never replace the stable Latest.
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            gh release create "$GITHUB_REF_NAME" dist/release/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --verify-tag \
+              --prerelease \
+              --latest=false \
+              --title "$(cat dist/release-title.txt)" \
+              --notes-file dist/release/RELEASE_NOTES.md
+          else
+            gh release create "$GITHUB_REF_NAME" dist/release/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --verify-tag \
+              --latest \
+              --title "$(cat dist/release-title.txt)" \
+              --notes-file dist/release/RELEASE_NOTES.md
+          fi
