@@ -2,6 +2,18 @@
 
 本文件记录插件的公开版本。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.4.3-2] - 2026-12-30
+
+### 修复
+
+- **移除人为写死的 DSH 版本上限**：此前 `package.json` 的 `engines.dsh` 为 `^0.3.0-rc.5`，DSH 客户端据此在 0.4.x（含当前 `0.4.0-rc.2`）上把插件判定为不兼容，导致无法安装或加载。核对 DSH `0.4.0-rc.2` 的升级项后，本插件使用的 Host 路由、工具注册、模型服务与 Client 接口均未被破坏性变更涉及；该范围是发布时自行写死的限制，而非真实接口不兼容。
+- `engines.dsh` 改为 `*`：DSH 以 `semver.satisfies(runtimeVersion, range, { includePrerelease: true })` 校验，`*` 对 `0.3.0-rc.5`、`0.4.0-rc.2`、`0.4.0`、`0.5.0-alpha.1`、`1.0.0` 等各版本（含预发布与未来主版本）均匹配，后续客户端更新不再需要改动版本声明；如未来遇到真实接口不兼容再按需适配。
+- 发布校验参考版本更新为 DSH `0.4.0-rc.2`；发布说明与 `release-manifest.json` 同步体现“不限制 DSH 版本”。无功能、数据或界面改动。
+
+### 验证与发布
+
+- 本版本不改变运行时功能；公开源码仓库全部 18 个功能测试文件、`scripts/validate.mjs` 与 `scripts/build-release.mjs` 预构建均通过（由推送标签后的 GitHub Actions 再次校验并构建），仅发布到 GitHub Releases（标签 `v1.4.3-2`）。npm 保持 `1.4.3-1`，`1.4.3-2` 请从 GitHub Release 安装包安装。
+
 ## [1.4.3-1] - 2026-12-26
 
 ### 修复

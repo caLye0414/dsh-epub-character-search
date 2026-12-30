@@ -5,10 +5,11 @@ import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 /**
- * The DSH version whose bundle conventions this starter was written against.
- * A generated plugin may update this when it adopts newer DSH APIs.
+ * The DSH version this release's validation and bundle conventions were
+ * checked against. `engines.dsh` is `*` (no upper bound), so this reference
+ * version is informational only and must not become a compatibility gate.
  */
-export const DSH_REFERENCE_VERSION = '0.3.0-rc.5';
+export const DSH_REFERENCE_VERSION = '0.4.0-rc.2';
 
 // Build metadata (`+...`) is intentionally excluded: release tags use the
 // same version string and must remain safe in Git refs and release URLs.
@@ -408,7 +409,7 @@ export function printValidation(result) {
   if (!result.ok) return 1;
   const pkg = result.pkg;
   console.log(`✓ 插件校验通过：${pkg.name} v${pkg.version}`);
-  console.log(`  DSH 兼容范围：${pkg.engines.dsh}（规范参考 DSH ${DSH_REFERENCE_VERSION}）`);
+  console.log(`  DSH 兼容范围：${pkg.engines.dsh}${pkg.engines.dsh === '*' ? '（不限制 DSH 版本）' : ''}（发布校验参考 DSH ${DSH_REFERENCE_VERSION}）`);
   console.log(`  运行文件：${result.runtimeFiles.length} 个 → ${result.runtimeFiles.join(', ')}`);
   console.log(`  界面标题：${result.en.meta.title} / ${result.zh.meta.title}`);
   return 0;

@@ -104,6 +104,10 @@ for (const name of ['README.md', 'CHANGELOG.md', 'LICENSE']) {
 const title = result.en.meta.title;
 const description = result.zh.meta.description;
 const releaseTitle = `${title} ${tag}`;
+const dshRange = typeof pkg.engines?.dsh === 'string' ? pkg.engines.dsh.trim() : '';
+const dshCompatNote = dshRange === '*' || dshRange === '>=0.0.0' || dshRange === '>=0.0.0-0'
+  ? `- DSH 兼容范围：\`${dshRange}\`（不限制 DSH 版本，不再因客户端版本升级被拒绝；发布校验参考 DSH \`${DSH_REFERENCE_VERSION}\`）。`
+  : `- DSH 兼容范围：\`${dshRange || '未声明'}\`（发布规范参考 DSH \`${DSH_REFERENCE_VERSION}\`）。`;
 const releaseNotes = [
   `# ${releaseTitle}`,
   '',
@@ -117,7 +121,7 @@ const releaseNotes = [
   '',
   `- 归档：\`${archiveName}\``,
   `- 解压后的 \`${archiveRoot}/\` 目录包含 DSH bundle 运行文件、\`README.md\`、\`CHANGELOG.md\`、\`LICENSE\` 与 \`package.json\`。`,
-  `- DSH 兼容范围：\`${pkg.engines.dsh}\`（发布规范参考 DSH \`${DSH_REFERENCE_VERSION}\`）。`,
+  dshCompatNote,
   `- 安装：下载并校验附件后解压，在 DSH 的 **Plugins → Add plugin** 中选择 \`${archiveRoot}/\` 目录。`,
   '',
   '## 版本快照与校验',
