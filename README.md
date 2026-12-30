@@ -31,29 +31,27 @@
 | 项目 | 值 |
 | --- | --- |
 | 版本 | `1.4.3-2` |
-| npm 包名 | `@calye0414/dsh-epub-character-search`（npm 当前为 `1.4.3-1`） |
+| npm 包名 | `@calye0414/dsh-epub-character-search`（npm `latest` 为 `1.4.3-2`） |
 | DSH 兼容范围 | `*`（不限制 DSH 版本） |
 | 发布校验参考版本 | DSH `0.4.0-rc.2` |
 | 安装包 | [`dsh-epub-character-search-v1.4.3-2.zip`](https://github.com/caLye0414/dsh-epub-character-search/releases/tag/v1.4.3-2) |
 | 许可证 | MIT |
 
-`v1.4.1` 是本仓库的**首个公开版本**；`v1.4.2` 修复了已分析人物跨书混显，改为按书籍单独归类；`v1.4.3` 新增只影响页面展示的书籍分类文件夹，书库目录保持原样；`v1.4.3-1` 补齐明确的「放入此分类」「移回未分组」按钮，并同时发布到 npm（`latest`）与 GitHub Releases；`v1.4.3-2` 将 `engines.dsh` 放宽为 `*`，去除人为写死的 DSH 版本上限（在 DSH 0.4.0-rc.2 上不再被客户端版本校验拒绝），无功能改动，仅通过 GitHub Releases 发布。完整变更说明见 [CHANGELOG.md](CHANGELOG.md)。
+`v1.4.1` 是本仓库的**首个公开版本**；`v1.4.2` 修复了已分析人物跨书混显，改为按书籍单独归类；`v1.4.3` 新增只影响页面展示的书籍分类文件夹，书库目录保持原样；`v1.4.3-1` 补齐明确的「放入此分类」「移回未分组」按钮；`v1.4.3-2` 将 `engines.dsh` 放宽为 `*`，去除人为写死的 DSH 版本上限（在 DSH 0.4.0-rc.2 上不再被客户端版本校验拒绝），无功能改动，并同时发布到 npm（`latest`）与 GitHub Releases。完整变更说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 安装
 
 DSH 插件是一个 bundle 目录，不是 `.app` 或 `.dmg` 应用；它不会在系统里安装后台服务。可以从 npm 直接安装，也可以从 GitHub Releases 下载后安装。
 
-### 从 npm 安装（npm 当前为 `1.4.3-1`）
-
-> `1.4.3-2` 尚未发布到 npm，npm 的 `latest` 仍为 `1.4.3-1`（其 `engines.dsh` 为 `^0.3.0-rc.5`，在更新版本的 DSH 上会被版本校验拒绝）。要安装已去除版本限制的 `1.4.3-2`，请直接使用下方的 GitHub Releases 安装包。
+### 从 npm 安装
 
 打开 DSH 的 **Plugins（插件）** 页面，点击 **Add plugin（添加插件）**，在包名输入框填写：
 
 ```text
-@calye0414/dsh-epub-character-search@1.4.3-1
+@calye0414/dsh-epub-character-search@1.4.3-2
 ```
 
-DSH 会从 npm 下载并安装这个 bundle。省略 `@1.4.3-1` 时安装 `latest` 标签指向的版本。npm 包只包含插件本身的文件，不包含 GitHub Release 的 zip、校验和与发布说明等附件。
+DSH 会从 npm 下载并安装这个 bundle。省略 `@1.4.3-2` 时安装 `latest` 标签指向的版本（当前即 `1.4.3-2`）。npm 包只包含插件本身的文件，不包含 GitHub Release 的 zip、校验和与发布说明等附件。
 
 ### 从 GitHub Releases 下载
 

@@ -12,7 +12,7 @@
 
 ### 验证与发布
 
-- 本版本不改变运行时功能；公开源码仓库全部 18 个功能测试文件、`scripts/validate.mjs` 与 `scripts/build-release.mjs` 预构建均通过（由推送标签后的 GitHub Actions 再次校验并构建），仅发布到 GitHub Releases（标签 `v1.4.3-2`）。npm 保持 `1.4.3-1`，`1.4.3-2` 请从 GitHub Release 安装包安装。
+- 本版本不改变运行时功能；公开源码仓库全部 18 个功能测试文件、`scripts/validate.mjs` 与 `scripts/build-release.mjs` 预构建均通过（由推送标签后的 GitHub Actions 再次校验并构建），并同时发布到 GitHub Releases（标签 `v1.4.3-2`）与 npm（`@calye0414/dsh-epub-character-search@1.4.3-2`，`latest`，`engines.dsh` 为 `*`）。
 
 ## [1.4.3-1] - 2026-12-26
 
